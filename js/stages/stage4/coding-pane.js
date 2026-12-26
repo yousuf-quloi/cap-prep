@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, mount, segmented } from '../../core/dom.js';
 import { createEditor } from '../../components/code-editor.js';
 import { confirmModal } from '../../components/modal.js';
@@ -37,11 +38,11 @@ export function createCodingPane({ problem, work, onSave, onJudge }) {
   }
   const el = h('div', { class: 'card stack ide' },
     h('div', { class: 'ide-bar' }, segmented('Language', LANGS, work.lang, (lang) => { work.lang = lang; onSave(); load(); }), h('span', { class: 'spacer' }),
-      h('button', { type: 'button', class: 'btn', onclick: () => confirmModal({ title: 'Reset the code?', message: 'Your code in this language will be replaced by the empty starter.', confirm: 'Reset code', danger: true, onConfirm: () => { delete work.code[work.lang]; onSave(); load(); } }) }, 'Reset code')),
+      h('button', { type: 'button', class: 'btn', onclick: () => confirmModal({ title: 'Reset the code?', message: 'Your code in this language will be replaced by the empty starter.', confirm: 'Reset code', danger: true, onConfirm: () => { delete work.code[work.lang]; onSave(); load(); } }) }, icon('reset'), 'Reset code')),
     editor.el,
     h('p', { class: 'muted small' }, 'Standard headers and imports are already included. ', problem.params.map((p) => TYPE_NOTES[p.type]).filter(Boolean).join(' '), ' Tab indents; press Escape, then Tab, to leave the editor.'),
-    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { const r = runTests(problem, work.lang, codeOf(problem, work), problem.tests.filter((t) => !t.hidden)); show(r, `Samples: ${r.filter((x) => x.pass).length} of ${r.length} passed`, false); } }, 'Run samples'),
-      onJudge && h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const v = judge(problem, work.lang, codeOf(problem, work)); onJudge(v); show(v.results, `${v.solved ? 'Solved: ' : ''}${v.passed} of ${v.total} tests passed`, true); } }, 'Submit solution')),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { const r = runTests(problem, work.lang, codeOf(problem, work), problem.tests.filter((t) => !t.hidden)); show(r, `Samples: ${r.filter((x) => x.pass).length} of ${r.length} passed`, false); } }, icon('play'), 'Run samples'),
+      onJudge && h('button', { type: 'button', class: 'btn btn-primary', onclick: () => { const v = judge(problem, work.lang, codeOf(problem, work)); onJudge(v); show(v.results, `${v.solved ? 'Solved: ' : ''}${v.passed} of ${v.total} tests passed`, true); } }, icon('right'), 'Submit solution')),
     output);
   return { el, stop: () => editor.stop() };
 }

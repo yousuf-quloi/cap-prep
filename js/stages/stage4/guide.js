@@ -1,3 +1,4 @@
+import { icon, iconTile } from '../../components/icon.js';
 import { h, append, meter } from '../../core/dom.js';
 import { getState } from '../../core/store.js';
 import { sectionProgress } from '../../core/progress.js';
@@ -9,10 +10,10 @@ export function renderOverview(root, { stage }) {
     h('p', { class: 'lead' }, 'In this round you solve a problem with an AI assistant, and the way you work with it counts as well as the result. Read the guide, then practise the two halves: asking well and checking well. The coding sets cover drives that still ask for code written by hand.'),
     h('ul', { class: 'section-list card' }, stage.sections.map((section) => {
       const p = sectionProgress(stage, section);
-      return h('li', {}, h('a', { href: `#/${stage.id}/${section.id}` }, h('span', { class: 'section-name' }, h('strong', {}, section.title), h('span', { class: 'muted small' }, section.blurb)),
+      return h('li', {}, h('a', { href: `#/${stage.id}/${section.id}` }, iconTile(section.id), h('span', { class: 'section-name' }, h('strong', {}, section.title), h('span', { class: 'muted small' }, section.blurb)),
         h('span', { class: 'section-progress' }, meter(Math.round(p.done * 100), `${section.title} attempted`), h('small', {}, `${p.attempted} of ${p.total} ${section.unit}`))));
     })),
-    h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `#/${stage.id}/guide` }, 'Read the workflow guide'), h('a', { class: 'btn', href: `#/${stage.id}/exam` }, 'Take a timed set'),
+    h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `#/${stage.id}/guide` }, icon('bulb'), 'Read the workflow guide'), h('a', { class: 'btn', href: `#/${stage.id}/exam` }, icon('timer'), 'Take a timed set'),
       last && h('a', { class: 'btn btn-quiet', href: `#/${stage.id}/exam?report=${last.id}` }, `Last timed set: ${last.score} / ${last.total}`)),
   ]);
 }
@@ -29,6 +30,6 @@ export async function renderGuide(root, { stage }) {
       h('p', { class: 'muted small' }, 'Capgemini has not published an official rubric or its weights. These four dimensions follow candidate-preparation guides, and the scores in this app are estimates.')),
     h('section', { class: 'card stack' }, h('h2', {}, 'A prompt that leaves nothing to guess'),
       h('dl', { class: 'formula' }, formula.flatMap(([part, example]) => [h('dt', {}, part), h('dd', {}, example)])),
-      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `#/${stage.id}/prompts` }, 'Write a prompt'), h('a', { class: 'btn', href: `#/${stage.id}/audits` }, 'Audit AI code'))),
+      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `#/${stage.id}/prompts` }, icon('pen'), 'Write a prompt'), h('a', { class: 'btn', href: `#/${stage.id}/audits` }, icon('search'), 'Audit AI code'))),
   ]);
 }

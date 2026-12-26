@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, append, mount, formatClock } from '../../core/dom.js';
 import { getState, update, recordItem } from '../../core/store.js';
 import { loadJSON } from '../../core/data.js';
@@ -109,7 +110,7 @@ export function createStudio(prompt, { recordingKey = prompt.id, onStart = () =>
       return;
     }
     mount(el, h('div', { class: 'row' },
-      h('button', { type: 'button', class: 'btn btn-primary', disabled: phase === 'starting', onclick: begin }, phase === 'starting' ? 'Waiting for the microphone' : 'Start: 15 s to prepare'),
+      h('button', { type: 'button', class: 'btn btn-primary', disabled: phase === 'starting', onclick: begin }, icon('mic'), phase === 'starting' ? 'Waiting for the microphone' : 'Start: 15 s to prepare'),
       micSupported() ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: useMic, onchange: (e) => { useMic = e.target.checked; } }), 'Record me for playback')
         : h('span', { class: 'muted small' }, 'Recording needs a microphone and a localhost or https address.')));
   }

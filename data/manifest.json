@@ -2,7 +2,7 @@
   "app": "Capgemini Exceller 2026–27 Prep Hub",
   "stages": [
     {
-      "id": "stage1", "number": 1, "title": "English Communication", "status": "ready",
+      "id": "stage1", "number": 1, "title": "English Communication", "short": "English", "status": "ready",
       "summary": "Grammar, reading, listening, speaking, email and workplace judgement.",
       "sections": [
         { "id": "grammar", "title": "Grammar", "file": "grammar.json", "items": 15, "unit": "questions", "blurb": "Fix the underlined segment and learn the rule behind it." },
@@ -15,7 +15,7 @@
       "exam": { "minutes": 30, "draw": { "grammar": 10, "passages": 1, "dialogues": 2, "situational": 5, "speaking": 1, "email": 1 } }
     },
     {
-      "id": "stage2", "number": 2, "title": "Technical & AI Literacy", "status": "ready",
+      "id": "stage2", "number": 2, "title": "Technical & AI Literacy", "short": "Tech", "status": "ready",
       "summary": "AI literacy, pseudocode tracing and core computer science.",
       "sections": [
         { "id": "ai", "title": "AI Literacy", "items": 30, "weight": 30, "unit": "questions", "blurb": "LLM foundations, prompting, RAG and agents, responsible use." },
@@ -28,7 +28,7 @@
       "exam": { "minutes": 45, "targetSeconds": 65, "benchmark": 70, "draw": { "ai": 20, "pseudocode": 8, "dsa": 3, "oop": 2, "dbms": 4, "systems": 3 } }
     },
     {
-      "id": "stage3", "number": 3, "title": "Debugging Lab", "status": "ready",
+      "id": "stage3", "number": 3, "title": "Debugging Lab", "short": "Debug", "status": "ready",
       "summary": "Find and fix faults in short C++, Java and Python programs.",
       "sections": [
         { "id": "debugging", "title": "Debugging", "items": 10, "unit": "challenges", "blurb": "Repair broken code with the fewest edits." }
@@ -36,7 +36,7 @@
       "exam": { "minutes": 20 }
     },
     {
-      "id": "stage4", "number": 4, "title": "AI-Assisted Coding", "status": "ready",
+      "id": "stage4", "number": 4, "title": "AI-Assisted Coding", "short": "Coding", "status": "ready",
       "summary": "Prompt an AI assistant, audit its code, and solve timed coding sets.",
       "sections": [
         { "id": "prompts", "title": "Prompt builder", "items": 5, "unit": "prompts", "blurb": "Write a prompt for a coding task and have it scored on six signals." },
@@ -46,7 +46,7 @@
       "exam": { "minutes": 45, "points": [40, 60] }
     },
     {
-      "id": "stage5", "number": 5, "title": "Cognitive & Behavioural", "status": "ready",
+      "id": "stage5", "number": 5, "title": "Cognitive & Behavioural", "short": "Games", "status": "ready",
       "summary": "Four short games and exercises: planning, memory, reasoning and work style.",
       "sections": [
         { "id": "motion", "title": "Motion Challenge", "items": 1, "unit": "games", "minutes": 5, "blurb": "Slide the blocks and bring the ball to the hole in as few moves as you can." },

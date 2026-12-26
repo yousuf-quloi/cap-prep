@@ -1,10 +1,10 @@
 /* Paper version of a report: content only, dark ink on white. */
 :root, [data-theme] { --bg: #fff; --surface: #fff; --surface-2: #f4f6f6; --ink: #111; --muted: #444; --line: #bbb; --accent: #0a6478; --good: #1b7045; --good-soft: #e6f3ea; --bad: #a32a20; --bad-soft: #f9e6e3; --warn-soft: #fbf0d3; color-scheme: light; }
-.topbar, .sidebar, #scrim, #toasts, dialog, .no-print, .tabs { display: none !important; }
+.topbar, .sidebar, #toasts, dialog, .no-print, .tabs { display: none !important; }
 .shell { display: block; }
 main { padding: 0; }
 .view { max-width: none; gap: 14px; }
-.card { padding: 12px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.card { padding: 12px 0; border: 0; box-shadow: none; border-top: 1px solid var(--line); border-radius: 0; }
 .table-scroll { overflow: visible; }
 h2, h3 { break-after: avoid; }
 tr, li { break-inside: avoid; }
