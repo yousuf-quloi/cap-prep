@@ -1,5 +1,5 @@
 :root { --mono: 'Ubuntu Mono', 'Cascadia Mono', Consolas, Menlo, 'DejaVu Sans Mono', monospace; }
-.code { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); font: .98rem/1.5 var(--mono); overflow-x: auto; white-space: pre; tab-size: 2; }
+.code { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-2); font: .98rem/1.5 var(--mono); overflow-x: auto; white-space: pre; tab-size: 2; }
 .note .code { margin-top: 12px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
 .log-item .code { margin-top: 12px; }
 .workbench { display: grid; gap: 14px; margin-top: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -14,7 +14,7 @@
 .trace thead th { background: var(--accent-soft); }
 .feedback .trace td { background: var(--surface); }
 
-.pad { min-width: 0; padding: 12px 14px; border: 1px dashed var(--muted); border-radius: 6px; }
+.pad { min-width: 0; padding: 12px 14px; border: 1px dashed var(--muted); border-radius: var(--r-s); }
 .pad-title { margin-bottom: 8px; font-weight: 700; }
 .pad .trace { margin-bottom: 10px; }
 .pad .trace th, .pad .trace td { padding: 0; }

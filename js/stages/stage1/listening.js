@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, append, mount, segmented } from '../../core/dom.js';
 import { getState, update } from '../../core/store.js';
 import { loadJSON } from '../../core/data.js';
@@ -58,7 +59,7 @@ export function createPlayer(dialogue, { getCap, getPlays, addPlay, isLocked = (
       : cap === Infinity ? 'Unlimited plays' : left > 0 ? `${left} ${left === 1 ? 'play' : 'plays'} left` : 'No plays left';
     const blocked = Boolean(playback) || left <= 0;
     mount(controls,
-      speechSupported() && h('button', { type: 'button', class: 'btn btn-primary', disabled: blocked, onclick: () => play(false) }, 'Play conversation'),
+      speechSupported() && h('button', { type: 'button', class: 'btn btn-primary', disabled: blocked, onclick: () => play(false) }, icon('play'), 'Play conversation'),
       playback && cap === Infinity && h('button', { type: 'button', class: 'btn', onclick: () => { playback.stop(); finish(); } }, 'Stop'),
       (problem || !speechSupported()) && h('button', { type: 'button', class: 'btn', disabled: blocked, onclick: () => play(true) }, 'Show as timed captions'),
       h('span', { class: 'muted', role: 'status' }, status),

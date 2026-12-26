@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, append, mount } from '../../core/dom.js';
 import { getState, update, recordDebug } from '../../core/store.js';
 import { loadJSON } from '../../core/data.js';
@@ -36,7 +37,7 @@ function renderProblem(root, { meta }, problem, sets) {
   const solutionSlot = h('div', { class: 'lab-wide' });
   function drawHints() {
     mount(hintSlot, h('h3', {}, 'Approach'), problem.hints.slice(0, work.hints).map((text, i) => h('section', { class: 'hint' }, h('h4', {}, `${i + 1}. ${HINTS[i]}`), h('p', {}, text))),
-      h('div', { class: 'row' }, work.hints < problem.hints.length && h('button', { type: 'button', class: 'btn', onclick: () => { work.hints += 1; save(); drawHints(); } }, `Show hint ${work.hints + 1}: ${HINTS[work.hints].toLowerCase()}`),
+      h('div', { class: 'row' }, work.hints < problem.hints.length && h('button', { type: 'button', class: 'btn', onclick: () => { work.hints += 1; save(); drawHints(); } }, icon('bulb'), `Show hint ${work.hints + 1}: ${HINTS[work.hints].toLowerCase()}`),
         !work.solution && h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { work.solution = true; save(); drawHints(); drawSolution(); solutionSlot.scrollIntoView({ block: 'nearest' }); } }, 'Show the reference solution')));
   }
   const drawSolution = () => mount(solutionSlot, work.solution && h('div', { class: 'card' }, solutionView(problem, work.lang)));

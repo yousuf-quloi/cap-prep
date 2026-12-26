@@ -1,3 +1,4 @@
+import { icon, pageIcon } from './components/icon.js';
 import { h, mount, formatClock, revealCurrent } from './core/dom.js';
 import { getState, update, subscribe } from './core/store.js';
 import { loadJSON } from './core/data.js';
@@ -8,7 +9,6 @@ import { renderPlaceholder } from './views/placeholder.js';
 
 const main = document.getElementById('main');
 const sidebar = document.getElementById('sidebar');
-const menuButton = document.getElementById('menu-button');
 const themeButton = document.getElementById('theme-button');
 const countdown = document.getElementById('countdown-chip');
 const examChip = document.getElementById('exam-chip');
@@ -27,10 +27,11 @@ function parseRoute() {
 }
 
 function drawNav(view) {
-  const link = (id, label, note) => h('a', { href: `#/${id}`, 'aria-current': view === id ? 'page' : null },
-    h('span', {}, label), note && h('small', {}, note));
-  mount(sidebar, h('nav', { 'aria-label': 'Main' }, link('dashboard', 'Dashboard'),
-    manifest.stages.map((s) => link(s.id, `${s.number}. ${s.title}`, s.status === 'ready' ? null : `Phase ${s.phase}`))));
+  // The short name shows in the bottom bar on phones, the full one in the sidebar.
+  const link = (id, label, short, note) => h('a', { href: `#/${id}`, 'aria-current': view === id || (id === 'dashboard' && view === 'full') ? 'page' : null, 'aria-label': label },
+    pageIcon(id), h('span', { class: 'nav-long' }, label), h('span', { class: 'nav-short' }, short), note && h('small', {}, note));
+  mount(sidebar, h('nav', { 'aria-label': 'Main' }, link('dashboard', 'Dashboard', 'Home'),
+    manifest.stages.map((s) => link(s.id, `${s.number}. ${s.title}`, s.short, s.status === 'ready' ? null : `Phase ${s.phase}`))));
 }
 
 async function render() {
@@ -42,7 +43,6 @@ async function render() {
   cleanup?.();
   cleanup = null;
   closeModal();
-  setMenu(false);
   drawNav(route.view);
 
   const stage = manifest.stages.find((s) => s.id === route.view);
@@ -73,19 +73,15 @@ async function render() {
   tick(); // show or hide the exam chip with the page, not up to a second later
 }
 
-function setMenu(open) {
-  document.body.classList.toggle('menu-open', open);
-  menuButton.setAttribute('aria-expanded', String(open));
-}
-menuButton.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-document.getElementById('scrim').addEventListener('click', () => setMenu(false));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   const theme = getState().settings.theme ?? (systemDark.matches ? 'dark' : 'light');
   document.documentElement.dataset.theme = theme;
-  themeButton.textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
+  const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  mount(themeButton, icon(theme === 'dark' ? 'sun' : 'moon'));
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#000000' : '#ffffff';
 }
 themeButton.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -99,14 +95,14 @@ async function tick() {
   const { settings, exam, full } = getState();
   const days = settings.examSlot ? (new Date(settings.examSlot) - Date.now()) / 864e5 : -1;
   countdown.hidden = days < 0;
-  if (days >= 0) countdown.textContent = days >= 1 ? `${Math.floor(days)} ${Math.floor(days) === 1 ? 'day' : 'days'} to exam` : 'Exam within 24 hours';
+  if (days >= 0) mount(countdown, icon('calendar'), days >= 1 ? `${Math.floor(days)} ${Math.floor(days) === 1 ? 'day' : 'days'} to exam` : 'Exam within 24 hours');
   examChip.hidden = !exam;
   // The break is over. After a long absence, wait for the user instead of starting a clock behind their back.
   const overdue = full?.phase === 'break' && !exam ? Date.now() - full.breakUntil : -1;
   if (overdue >= 0 && overdue < 600000) enterStage(manifest, loadStage);
   if (!exam) return;
   const left = (exam.deadline - Date.now()) / 1000;
-  examChip.textContent = `Exam running ${formatClock(left)}`;
+  mount(examChip, icon('timer'), h('span', { class: 'chip-text' }, 'Exam running '), formatClock(left));
   examChip.href = `#/${exam.stage}/exam`;
   if (left <= 0 && !finishing) {
     finishing = true;
