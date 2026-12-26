@@ -1,3 +1,4 @@
+import { icon } from './icon.js';
 import { h, mount, underlined } from '../core/dom.js';
 import { traceTable } from './trace-pad.js';
 import { recordAnswer, isBookmarked, toggleBookmark } from '../core/store.js';
@@ -99,7 +100,7 @@ export function createMcqSet({ questions, meta, session, mode, startId, onSave =
     const chosen = session.answers[q.id];
     const good = chosen === q.answer;
     return h('div', { class: `feedback ${good ? 'is-good' : 'is-bad'}`, tabindex: '-1', role: 'status' },
-      h('p', { class: 'feedback-title' }, good ? 'Correct' : chosen === undefined ? 'Not answered' : 'Not quite'),
+      h('p', { class: 'feedback-title' }, icon(good ? 'right' : 'wrong'), good ? 'Correct' : chosen === undefined ? 'Not answered' : 'Not quite'),
       q.rule && h('p', { class: 'feedback-rule' }, h('strong', {}, `${q.rule}. `), q.ruleText),
       q.explanation && h('p', {}, q.explanation),
       q.steps && h('ol', { class: 'steps' }, q.steps.map((step) => h('li', {}, step))),
@@ -108,7 +109,7 @@ export function createMcqSet({ questions, meta, session, mode, startId, onSave =
 
   function bookmarkButton(q) {
     const button = h('button', { type: 'button', class: 'btn btn-quiet bookmark' });
-    const draw = (on) => { button.textContent = on ? '★ Bookmarked' : '☆ Bookmark'; button.setAttribute('aria-pressed', String(on)); };
+    const draw = (on) => { mount(button, icon('bookmark', on ? 'is-filled' : ''), on ? 'Bookmarked' : 'Bookmark'); button.setAttribute('aria-pressed', String(on)); };
     draw(isBookmarked(q.id));
     button.addEventListener('click', () => draw(toggleBookmark(q, meta)));
     return button;

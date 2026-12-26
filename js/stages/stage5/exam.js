@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, append, mount, formatDate, percent } from '../../core/dom.js';
 import { getState, update, archiveExam } from '../../core/store.js';
 import { refresh, showReport, openPendingSummary } from '../../core/exam-flow.js';
@@ -45,7 +46,7 @@ export async function renderExam(root, { stage, params }) {
   append(root, h('div', { class: 'exam-start' },
     h('section', { class: 'card stack' }, h('h2', {}, `Four parts in ${stage.exam.minutes} minutes`), h('p', {}, 'The parts run one after another, each with its own clock. The rules appear before each part, and reading them uses only the session clock.'),
       h('table', { class: 'summary-table' }, h('tbody', {}, stage.sections.map((s) => h('tr', {}, h('th', { scope: 'row' }, s.title), h('td', {}, `${s.minutes} min`))))),
-      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, 'Start session'), busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.')),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, icon('play'), 'Start session'), busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.')),
       h('p', { class: 'muted small' }, 'The games follow the style that candidates describe. The real ones, and how they are scored, may differ.')),
     h('section', { class: 'card' }, h('h2', {}, 'Past sessions'), history.length ? h('ul', { class: 'history' }, history.map((r) => h('li', {}, h('a', { href: `#/${stage.id}/exam?report=${r.id}` }, h('span', {}, formatDate(r.startedAt)), h('strong', {}, `${r.score} / ${r.total}`))))) : h('p', { class: 'empty' }, 'Your session reports will be listed here.'))));
   return undefined;

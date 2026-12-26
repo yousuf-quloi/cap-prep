@@ -1,3 +1,4 @@
+import { icon } from '../../components/icon.js';
 import { h, append, formatDate } from '../../core/dom.js';
 import { getState, update, archiveExam, recordDebug } from '../../core/store.js';
 import { loadJSON, shuffle } from '../../core/data.js';
@@ -61,7 +62,7 @@ export async function renderExam(root, { stage, params }) {
       h('p', {}, 'You get one random challenge. You can run the samples as often as you like. Hints, the trace and the strategy guide are off, and hidden tests run when you submit.'),
       h('table', { class: 'summary-table' }, h('tbody', {}, [['All tests pass', '80 points'], ['Small fix', 'up to 20 points'], ['Each line beyond the minimal fix', '5 points off'], ['Some tests still fail', 'up to 40 points']].map(([a, b]) => h('tr', {}, h('th', { scope: 'row' }, a), h('td', {}, b))))),
       h('p', { class: 'muted small' }, 'This scoring is our own estimate. Capgemini has not published how it weighs a small fix. The code in the language selected at the end is the one that is scored.'),
-      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, 'Start exam'), busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.'))),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, icon('play'), 'Start exam'), busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.'))),
     h('section', { class: 'card' }, h('h2', {}, 'Past exams'), history.length
       ? h('ul', { class: 'history' }, history.map((r) => h('li', {}, h('a', { href: `#/${stage.id}/exam?report=${r.id}` }, h('span', {}, `${formatDate(r.startedAt)}, ${challenges.find((c) => c.id === r.challenge)?.title}`), h('strong', {}, `${r.score} / ${r.total}`)))))
       : h('p', { class: 'empty' }, 'Your exam reports will be listed here.'))));
