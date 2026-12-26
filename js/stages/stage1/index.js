@@ -1,4 +1,3 @@
-import { pageIcon } from '../../components/icon.js';
 import { h, append, segmented } from '../../core/dom.js';
 import { getState } from '../../core/store.js';
 import { renderOverview } from './overview.js';
@@ -23,7 +22,7 @@ export async function render(root, { stage, section, params }) {
   const current = active ? 'exam' : views[section] ? section : '';
   const exam = current === 'exam';
 
-  const tab = (id, label) => h('a', { href: `#/${stage.id}${id && `/${id}`}`, 'aria-current': current === id ? 'page' : null }, pageIcon(id), label);
+  const tab = (id, label) => h('a', { href: `#/${stage.id}${id && `/${id}`}`, 'aria-current': current === id ? 'page' : null }, label);
   append(root, [
     h('header', { class: 'stage-head' }, h('h1', {}, stage.title),
       !active && segmented('Mode', [['practice', 'Practice, no clock'], ['exam', `Exam, ${stage.exam.minutes} min`]], exam ? 'exam' : 'practice',

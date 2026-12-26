@@ -1,4 +1,3 @@
-import { icon } from '../../components/icon.js';
 import { h, append, mount, segmented, percent, formatDate, formatClock } from '../../core/dom.js';
 import { getState, update, recordAnswer, archiveExam } from '../../core/store.js';
 import { loadJSON, shuffle } from '../../core/data.js';
@@ -72,7 +71,7 @@ function renderStart(root, stage, history) {
       h('table', { class: 'summary-table' }, h('tbody', {}, Object.entries(draw).map(([topic, n]) =>
         h('tr', {}, h('th', { scope: 'row' }, stage.sections.find((s) => s.id === topic).title), h('td', {}, String(n)))))),
       h('p', { class: 'muted small' }, `Aim for about ${targetSeconds} seconds a question and ${benchmark}% overall. The clock keeps running if you reload or leave the page.`),
-      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, icon('play'), 'Start exam'),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage); } }, 'Start exam'),
         busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.'))),
     h('section', { class: 'card' }, h('h2', {}, 'Past exams'), history.length
       ? h('ul', { class: 'history' }, history.map((r) => h('li', {}, h('a', { href: `#/${stage.id}/exam?report=${r.id}` },

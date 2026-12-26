@@ -1,4 +1,3 @@
-import { icon } from '../components/icon.js';
 import { h, append, mount, percent, formatDate, formatClock } from '../core/dom.js';
 import { getState, update, skipFullStage } from '../core/store.js';
 import { goTo, refresh } from '../core/exam-flow.js';
@@ -49,7 +48,7 @@ function renderLauncher(root, manifest, loadStage) {
         const now = Date.now();
         update((s) => { s.full = { id: String(now), startedAt: now, stages: manifest.stages.map((x) => x.id), step: 0, phase: 'stage', breakUntil: null, breakSeconds: breaks, results: {} }; });
         enterStage(manifest, loadStage);
-      } }, icon('play'), 'Start the simulation'), exam && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.')),
+      } }, 'Start the simulation'), exam && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.')),
       h('p', { class: 'muted small' }, 'The order and lengths are an estimate for 2026–27. Your campus drive may differ, so check your invitation.')),
     h('section', { class: 'card' }, h('h2', {}, 'Past simulations'), fullHistory.length ? h('ul', { class: 'history' }, fullHistory.map((r) => h('li', {}, h('a', { href: `#/full?report=${r.id}` }, h('span', {}, formatDate(r.startedAt)), h('strong', {}, `${r.stages.filter((id) => clearance(manifest, r.results[id]).id === 'pass').length} of 5 at Pass`))))) : h('p', { class: 'empty' }, 'Your clearance reports will be listed here.'))),
   ]);
@@ -89,7 +88,7 @@ function renderReport(root, manifest, report) {
 
   append(root, [
     h('div', { class: 'stage-head' }, h('div', {}, h('h1', {}, 'Sectional clearance report'), h('p', { class: 'muted' }, `Simulation of ${formatDate(report.startedAt)}, ${hoursAndMinutes(Math.round((report.finishedAt - report.startedAt) / 60000))} in total`)),
-      h('div', { class: 'row no-print' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: () => window.print() }, icon('print'), 'Print or save as PDF'), h('button', { type: 'button', class: 'btn', onclick: () => downloadJSON(data()) }, icon('download'), 'Export JSON'))),
+      h('div', { class: 'row no-print' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: () => window.print() }, 'Print or save as PDF'), h('button', { type: 'button', class: 'btn', onclick: () => downloadJSON(data()) }, 'Export JSON'))),
     h('section', { class: 'card stack' }, h('h2', {}, atRisk.length ? `${atRisk.length} of 4 elimination gates ${atRisk.length === 1 ? 'is' : 'are'} at risk` : 'All four elimination gates are at Pass'),
       h('p', {}, atRisk.length ? `Stages 1, 2, 3 and 5 act as gates: missing one can end the round, however well the others go. Put ${atRisk.map((r) => r.stage.title).join(' and ')} first.` : 'Stages 1, 2, 3 and 5 act as gates, and you reached the mark in each of them.'),
       h('p', {}, `Stage 4 separates candidates for the higher offers. ${coding.verdict.id === 'pass' ? 'Your result there supports that aim.' : coding.verdict.id === 'none' ? 'There is no score for it this time.' : 'Once the gates are safe, this is where extra practice pays most.'}`),

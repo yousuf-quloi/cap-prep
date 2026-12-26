@@ -1,4 +1,3 @@
-import { icon } from './icon.js';
 import { h } from '../core/dom.js';
 import { getState } from '../core/store.js';
 
@@ -15,7 +14,7 @@ export function patternPanel() {
     }
   }
   const list = [...rows.values()].sort((a, b) => (b.tried - b.solved) - (a.tried - a.solved) || b.fails - a.fails);
-  return [h('h2', { id: 'patterns-h' }, icon('chart'), 'Error patterns'), list.length
+  return [h('h2', { id: 'patterns-h' }, 'Error patterns'), list.length
     ? [h('div', { class: 'table-scroll' }, h('table', { class: 'topic-table' },
       h('thead', {}, h('tr', {}, ['Bug pattern', 'Tasks solved', 'Failed submissions'].map((t) => h('th', { scope: 'col' }, t)))),
       h('tbody', {}, list.map((r) => h('tr', {}, h('th', { scope: 'row' }, r.label),

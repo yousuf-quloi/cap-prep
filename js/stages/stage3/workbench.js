@@ -1,4 +1,3 @@
-import { icon } from '../../components/icon.js';
 import { h, append, mount, segmented } from '../../core/dom.js';
 import { confirmModal } from '../../components/modal.js';
 import { createEditor } from '../../components/code-editor.js';
@@ -88,7 +87,7 @@ export function createWorkbench({ challenge, work, mode, patterns, timer, onSave
   function drawHints() {
     if (!practice) return;
     mount(hintSlot, h('h3', {}, 'Hints'), hints.slice(0, work.hints).map((make, i) => h('section', { class: 'hint' }, h('h4', {}, `Hint ${i + 1}: ${HINT_TITLES[i]}`), make())),
-      work.hints < 3 && h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { work.hints += 1; onSave(); drawHints(); } }, icon('bulb'), `Show hint ${work.hints + 1}: ${HINT_TITLES[work.hints].toLowerCase()}`), h('span', { class: 'muted small' }, `Costs ${HINT_COST} points`)));
+      work.hints < 3 && h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => { work.hints += 1; onSave(); drawHints(); } }, `Show hint ${work.hints + 1}: ${HINT_TITLES[work.hints].toLowerCase()}`), h('span', { class: 'muted small' }, `Costs ${HINT_COST} points`)));
   }
 
   const spec = h('div', { class: 'card stack spec' },
@@ -102,11 +101,11 @@ export function createWorkbench({ challenge, work, mode, patterns, timer, onSave
 
   const pane = h('div', { class: 'card stack ide' },
     h('div', { class: 'ide-bar' }, segmented('Language', LANGS, work.lang, (lang) => { work.lang = lang; onSave(); load(); }), h('span', { class: 'spacer' }),
-      h('button', { type: 'button', class: 'btn', onclick: () => confirmModal({ title: 'Reset the code?', message: 'Your edits in this language will be replaced by the original broken code.', confirm: 'Reset broken code', danger: true, onConfirm: () => { delete work.code[work.lang]; onSave(); load(); } }) }, icon('reset'), 'Reset broken code')),
+      h('button', { type: 'button', class: 'btn', onclick: () => confirmModal({ title: 'Reset the code?', message: 'Your edits in this language will be replaced by the original broken code.', confirm: 'Reset broken code', danger: true, onConfirm: () => { delete work.code[work.lang]; onSave(); load(); } }) }, 'Reset broken code')),
     editor.el,
     h('p', { class: 'muted small' }, 'A bar beside a line number marks a changed line. Standard headers and imports are already included. Tab indents; press Escape, then Tab, to leave the editor.'),
-    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: runSamples }, icon('play'), 'Run samples'), h('button', { type: 'button', class: 'btn btn-primary', onclick: submit }, icon('right'), practice ? 'Submit fix' : 'Submit and finish'),
-      practice && h('button', { type: 'button', class: 'btn', onclick: () => { mount(walkSlot, h('section', { class: 'card stack' }, h('h3', {}, 'Trace walkthrough'), traceView(challenge, () => work.lang, codeOf, samples))); walkSlot.scrollIntoView({ block: 'nearest' }); } }, icon('steps'), 'Step through a test'), editCount),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: runSamples }, 'Run samples'), h('button', { type: 'button', class: 'btn btn-primary', onclick: submit }, practice ? 'Submit fix' : 'Submit and finish'),
+      practice && h('button', { type: 'button', class: 'btn', onclick: () => { mount(walkSlot, h('section', { class: 'card stack' }, h('h3', {}, 'Trace walkthrough'), traceView(challenge, () => work.lang, codeOf, samples))); walkSlot.scrollIntoView({ block: 'nearest' }); } }, 'Step through a test'), editCount),
     output);
 
   const el = append(h('div', { class: 'lab' }), [spec, pane, detail, walkSlot]);

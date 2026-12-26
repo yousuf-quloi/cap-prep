@@ -1,5 +1,3 @@
-import { icon, iconTile } from '../components/icon.js';
-import { svg } from '../components/svg.js';
 import { h, append, mount, meter, plain, segmented, formatDate } from '../core/dom.js';
 import { getState, update, resetProgress, subscribe } from '../core/store.js';
 import { overallReadiness, stageProgress } from '../core/progress.js';
@@ -9,9 +7,6 @@ import { studyReport, downloadJSON } from './study-report.js';
 import { confirmModal } from '../components/modal.js';
 
 const pct = (x) => Math.round(x * 100);
-const RING = 2 * Math.PI * 52;
-const ring = (value) => h('div', { class: 'ring', role: 'progressbar', 'aria-label': 'Overall readiness', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(value) },
-  svg('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true' }, svg('circle', { cx: 60, cy: 60, r: 52, class: 'ring-track' }), value > 0 && svg('circle', { cx: 60, cy: 60, r: 52, class: 'ring-value', 'stroke-dasharray': `${(RING * value) / 100} ${RING}` })), h('strong', {}, `${value}%`));
 
 export function renderDashboard(root, manifest) {
   const readyStages = manifest.stages.filter((s) => s.status === 'ready');
@@ -24,8 +19,9 @@ export function renderDashboard(root, manifest) {
 
   function drawProgress() {
     const value = pct(overallReadiness(manifest.stages));
-    mount(readinessEl, ring(value), h('div', { class: 'stack' }, h('h2', { id: 'readiness-h' }, icon('target'), 'Overall readiness'),
-      h('p', { class: 'muted small' }, `Marks earned across every item in all ${readyStages.length} stages. Items you have not tried count as zero.`)));
+    mount(readinessEl, h('h2', { id: 'readiness-h' }, 'Overall readiness'),
+      h('p', { class: 'big-number' }, `${value}%`), meter(value, 'Overall readiness'),
+      h('p', { class: 'muted small' }, `Marks earned across every item in all ${readyStages.length} stages. Items you have not tried count as zero.`));
     mount(stagesEl, manifest.stages.map((stage) => {
       if (stage.status !== 'ready') {
         return h('a', { class: 'card stage-card is-planned', href: `#/${stage.id}` },
@@ -33,7 +29,7 @@ export function renderDashboard(root, manifest) {
       }
       const { done, score } = stageProgress(stage);
       return h('a', { class: 'card stage-card', href: `#/${stage.id}` },
-        h('span', { class: 'stage-top' }, iconTile(stage.id), icon('arrow', 'stage-go')), h('h3', {}, `${stage.number}. ${stage.title.replace('-', '\u2011')}`), h('p', { class: 'muted small' }, stage.summary),
+        h('h3', {}, `${stage.number}. ${stage.title}`), h('p', { class: 'muted small' }, stage.summary),
         meter(pct(done), `${stage.title} completion`), h('p', { class: 'stage-foot' }, `${pct(done)}% attempted · ${pct(score)}% earned`));
     }));
   }
@@ -52,7 +48,7 @@ export function renderDashboard(root, manifest) {
       h('dl', {}, h('dt', {}, m.terms?.[0] ?? 'You chose'), h('dd', { class: 'bad' }, m.chosen ?? 'No answer'),
         h('dt', {}, m.terms?.[1] ?? 'Correct answer'), h('dd', { class: 'good' }, m.correct), h('dt', {}, m.terms?.[2] ?? 'Why'), h('dd', {}, m.explanation)),
       h('p', { class: 'muted small' }, `Missed ${m.count} ${m.count === 1 ? 'time' : 'times'}, last on ${formatDate(m.at)}`),
-      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `${m.href}&retry=1` }, icon('reset'), 'Retry question'),
+      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: `${m.href}&retry=1` }, 'Retry question'),
         h('button', { type: 'button', class: 'btn', onclick: () => update((s) => { s.mistakes[id].cleared = true; }) }, 'Mark as reviewed')));
     const bookmarkRow = ([id, b]) => h('details', { class: 'log-item' }, heading(b),
       h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: b.href }, 'Open question'),
@@ -85,12 +81,12 @@ export function renderDashboard(root, manifest) {
   append(root, [
     h('h1', {}, 'Dashboard'),
     h('div', { class: 'dash-top' }, readinessEl,
-      h('section', { class: 'card' }, h('h2', {}, icon('calendar'), 'Time to exam slot'), countEl,
+      h('section', { class: 'card' }, h('h2', {}, 'Time to exam slot'), countEl,
         h('label', { for: 'exam-slot', class: 'field-label' }, 'Exam date and time'), slot)),
-    h('section', { class: 'card launch', 'aria-labelledby': 'full-h' }, h('div', { class: 'launch-text' }, iconTile('full'), h('div', {}, h('h2', { id: 'full-h' }, 'Full Exam Mode'), h('p', { class: 'muted' }, `All five stages back to back in ${Math.floor(totalMinutes(manifest) / 60)} h ${totalMinutes(manifest) % 60} min, with a clearance report at the end.`))),
-      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: '#/full' }, icon('play'), getState().full ? 'Return to the simulation' : 'Open Full Exam Mode'), getState().fullHistory[0] && h('a', { class: 'btn', href: `#/full?report=${getState().fullHistory[0].id}` }, 'Last clearance report'))),
+    h('section', { class: 'card launch', 'aria-labelledby': 'full-h' }, h('div', {}, h('h2', { id: 'full-h' }, 'Full Exam Mode'), h('p', { class: 'muted' }, `All five stages back to back in ${Math.floor(totalMinutes(manifest) / 60)} h ${totalMinutes(manifest) % 60} min, with a clearance report at the end.`)),
+      h('div', { class: 'row' }, h('a', { class: 'btn btn-primary', href: '#/full' }, getState().full ? 'Return to the simulation' : 'Open Full Exam Mode'), getState().fullHistory[0] && h('a', { class: 'btn', href: `#/full?report=${getState().fullHistory[0].id}` }, 'Last clearance report'))),
     h('h2', {}, 'Stages'), stagesEl,
-    h('section', { class: 'card log', 'aria-labelledby': 'log-h' }, h('h2', { id: 'log-h' }, icon('alert'), 'Mistake log'), logEl),
+    h('section', { class: 'card log', 'aria-labelledby': 'log-h' }, h('h2', { id: 'log-h' }, 'Mistake log'), logEl),
     patternEl,
     h('p', { class: 'dash-foot muted small' }, 'Unofficial practice site, not affiliated with Capgemini. Progress is stored only in this browser. ',
       h('button', { type: 'button', class: 'link', onclick: () => downloadJSON(studyReport(manifest, getState().fullHistory[0])) }, 'Export study report'), ' · ',

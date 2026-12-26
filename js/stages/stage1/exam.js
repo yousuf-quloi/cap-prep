@@ -1,4 +1,3 @@
-import { icon } from '../../components/icon.js';
 import { h, append, mount, segmented, percent, formatDate, formatClock, revealCurrent } from '../../core/dom.js';
 import { getState, update, recordAnswer, recordItem, archiveExam } from '../../core/store.js';
 import { loadJSON, shuffle } from '../../core/data.js';
@@ -119,7 +118,7 @@ function renderStart(root, stage, history) {
         row('Listening', `${draw.dialogues} conversations, 8 questions`), row('Situations', `${draw.situational} questions`), row('Speaking', '1 prompt, 1 take'), row('Email', '1 prompt'))),
       h('div', {}, h('p', { class: 'field-label' }, 'Listening limit'), segmented('Listening limit', [[1, 'Play once'], [2, 'Max 2 plays']], cap, (v) => { cap = v; })),
       h('p', { class: 'muted small' }, 'The clock keeps running if you reload or leave the page. Items are drawn at random each time.'),
-      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage, cap); } }, icon('play'), 'Start exam'),
+      h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', disabled: busy, onclick: (e) => { e.currentTarget.disabled = true; startExam(stage, cap); } }, 'Start exam'),
         busy && h('p', { class: 'muted small' }, 'Another exam is running. Finish or quit it first.'))),
     h('section', { class: 'card' }, h('h2', {}, 'Past exams'), history.length
       ? h('ul', { class: 'history' }, history.map((r) => h('li', {}, h('a', { href: `#/${stage.id}/exam?report=${r.id}` }, h('span', {}, formatDate(r.startedAt)), h('strong', {}, `${r.score} / ${r.total}`), h('span', { class: 'muted' }, `${percent(r.score, r.total)}%`)))))

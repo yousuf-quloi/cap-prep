@@ -3,7 +3,7 @@
 .flow > li { display: grid; gap: 8px; align-content: start; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); }
 .flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; }
 .flow-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.flow-say { padding: 9px 11px; border-radius: var(--r-s); background: var(--surface-2); font: .97rem/1.5 var(--serif); }
+.flow-say { padding: 9px 11px; border-radius: 6px; background: var(--surface-2); font: .97rem/1.5 var(--serif); }
 .rubric-table, .case-table { width: 100%; min-width: 720px; border-collapse: collapse; }
 .rubric-table th, .rubric-table td, .case-table th, .case-table td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .formula { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; }
@@ -27,7 +27,7 @@
 .bubble.is-you { justify-self: end; background: var(--accent-soft); border-bottom-right-radius: 2px; }
 .bubble.is-ai { justify-self: start; width: 92%; background: var(--surface-2); border-bottom-left-radius: 2px; }
 .bubble-who { font-size: .88rem; font-weight: 700; color: var(--muted); }
-.audit-code { margin: 12px 0 0; padding: 8px 0 8px 46px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); overflow-x: auto; font: .96rem/1.6 var(--mono); }
+.audit-code { margin: 12px 0 0; padding: 8px 0 8px 46px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow-x: auto; font: .96rem/1.6 var(--mono); }
 .audit-code li::marker { color: var(--muted); }
 .audit-line { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; width: 100%; min-width: max-content; padding: 1px 10px 1px 8px; border: 0; background: none; text-align: left; font: inherit; }
 .audit-line code { font: inherit; white-space: pre; }
@@ -40,7 +40,7 @@ button.audit-line:focus-visible { outline-offset: -3px; }
 .line-tag { font: 700 .85rem var(--sans); color: var(--bad); }
 .is-flaw.is-picked .line-tag { color: var(--good); }
 .asks, .checks { list-style: none; display: grid; gap: 8px; }
-.asks li { padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--r-s); }
+.asks li { padding: 11px 14px; border: 1px solid var(--line); border-radius: 6px; }
 .asks .is-correct { border-color: var(--good); background: var(--good-soft); }
 .asks .is-wrong { border-color: var(--bad); background: var(--bad-soft); }
 blockquote { margin: 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; }

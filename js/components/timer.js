@@ -1,4 +1,3 @@
-import { icon } from './icon.js';
 import { h, formatClock } from '../core/dom.js';
 
 /**
@@ -43,7 +42,7 @@ export function timerView(timer, { label, warnAt = [] }) {
   const bar = h('span', {});
   const live = h('span', { class: 'sr-only', 'aria-live': 'polite' });
   const el = h('div', { class: 'timer', role: 'timer', 'aria-label': label },
-    h('span', { class: 'timer-label' }, icon('timer'), label), clock, h('span', { class: 'timer-bar', 'aria-hidden': 'true' }, bar), live);
+    h('span', { class: 'timer-label' }, label), clock, h('span', { class: 'timer-bar', 'aria-hidden': 'true' }, bar), live);
   const said = new Set(warnAt.filter((s) => timer.remaining < s));
   const draw = (remaining, total) => {
     clock.textContent = formatClock(remaining);

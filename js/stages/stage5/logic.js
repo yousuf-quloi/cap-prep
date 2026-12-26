@@ -1,4 +1,3 @@
-import { icon } from '../../components/icon.js';
 import { h, mount, segmented } from '../../core/dom.js';
 import { svg } from '../../components/svg.js';
 import { SYMBOLS, TYPES, MAX_LEVEL, makeItem, scoreLogic } from './logic-engine.js';
@@ -63,7 +62,7 @@ export function create({ state, timed, onSave }) {
     mount(body, h('div', { class: 'game-stats' }, h('span', {}, TYPES.find(([id]) => id === type)[1]), h('span', {}, 'Level ', h('strong', {}, String((shown ? state.answers.at(-1).level : state.levels[type]) + 1))), h('span', {}, 'Answered ', h('strong', {}, String(state.answers.length)))),
       h('p', { class: 'prompt', tabindex: '-1' }, view.prompt), view.body(item),
       h('div', { class: `answers is-${type}`, role: 'group', 'aria-label': 'Answers' }, item.options.map((o, i) => h('button', { type: 'button', class: `answer ${shown && i === correct ? 'is-correct' : ''} ${shown && i === chosen && i !== correct ? 'is-wrong' : ''}`, disabled: shown, 'data-right': i === correct ? 'yes' : 'no', onclick: () => answer(type === 'sudo' ? item.options[i] : i) }, view.option(item, o)))),
-      shown && h('div', { class: `feedback ${chosen === item.answer ? 'is-good' : 'is-bad'}`, role: 'status' }, h('p', { class: 'feedback-title' }, icon(chosen === item.answer ? 'right' : 'wrong'), chosen === item.answer ? 'Correct' : 'Not quite'), h('p', {}, item.why)),
+      shown && h('div', { class: `feedback ${chosen === item.answer ? 'is-good' : 'is-bad'}`, role: 'status' }, h('p', { class: 'feedback-title' }, chosen === item.answer ? 'Correct' : 'Not quite'), h('p', {}, item.why)),
       shown && h('div', {}, h('button', { type: 'button', class: 'btn btn-primary', onclick: next }, 'Next question')));
     if (state.answers.length) body.querySelector(shown ? '.btn-primary' : '.prompt').focus({ preventScroll: true });
   }
