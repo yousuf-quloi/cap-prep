@@ -1,0 +1,28 @@
+{
+  "rubric": [
+    { "id": "pacing", "label": "Pacing", "levels": ["Rushed or many long gaps", "Uneven in several places", "Mostly steady", "Steady, with natural pauses"] },
+    { "id": "structure", "label": "Structure", "levels": ["No clear order", "Some points, no clear opening or ending", "Clear answer and points", "Answer, points, example and wrap-up"] },
+    { "id": "fillers", "label": "Filler words", "levels": ["More than 10", "6 to 10", "3 to 5", "2 or fewer"] },
+    { "id": "clarity", "label": "Clarity", "levels": ["Hard to follow", "Several unclear words", "Clear with minor slips", "Every word easy to follow"] }
+  ],
+  "prompts": [
+    { "id": "s1", "type": "Workplace scenario", "prompt": "Your team has two days to complete work that needs four. Explain how you would handle the situation.",
+      "outline": ["I would talk to the lead on the first day, not the last.", "List the tasks and mark what the client needs first. Offer options: a smaller scope, more people or a later date.", "In my final-year project we delivered the login and report pages on time and moved the charts to the following week.", "So: raise it early, agree what matters most, deliver that well."] },
+    { "id": "s2", "type": "Workplace scenario", "prompt": "A client is unhappy because an update reached them late. What would you say on the call, and what would you do afterwards?",
+      "outline": ["I would apologise once, clearly, and move to the solution.", "Let the client finish, confirm what the delay affected, and give a date I can keep.", "For example: “The report was due on Monday and reached you on Wednesday. From now on you will have a status note every Friday.”", "An apology helps, but a kept promise rebuilds trust."] },
+    { "id": "s3", "type": "Reflection", "prompt": "Describe a mistake you made early in a project. What did you learn from it?",
+      "outline": ["In my second-year project I started coding before I understood the requirement.", "I built the wrong search feature, lost a week, and told my team as soon as I knew.", "I now write a half-page summary and get it confirmed. On the next project this caught two misunderstandings on day one.", "The lesson was simple: ten minutes of questions can save a week."] },
+    { "id": "s4", "type": "Reflection", "prompt": "Tell us about a time you received critical feedback. How did you respond?",
+      "outline": ["My guide told me that my presentation had too much text.", "I was disappointed at first, then asked which slides were hardest to follow. I cut twenty slides to nine.", "In the final review, two examiners said the flow was easy to understand.", "I now ask for feedback before the final version, when I can still use it."] },
+    { "id": "s5", "type": "Future of technology", "prompt": "How will AI assistants change the way software teams work together over the next five years?",
+      "outline": ["I think teams will spend less time writing routine code and more time deciding and checking.", "First drafts will be faster. Reviews will matter more, because someone must take responsibility for the result.", "For example, an assistant can draft unit tests, but a developer who knows the business must spot the missing case.", "So the most valuable skills will be clear thinking and clear communication."] },
+    { "id": "s6", "type": "Future of technology", "prompt": "Some people say remote collaboration tools have made face-to-face meetings unnecessary. Do you agree?",
+      "outline": ["I partly agree. Tools have replaced many meetings, but not all of them.", "Status updates work well in writing. Sensitive talks and early design work are often better in person.", "Our project team used a shared board daily, yet one hour together settled a design question that had taken three days of messages.", "The best teams choose the format to suit the purpose."] },
+    { "id": "s7", "type": "Image comparison", "prompt": "Compare the two pictures of a team meeting. What are the strengths and limits of each, and which would you choose for a project kick-off?",
+      "images": [ { "src": "data/stage1/img/meeting-room.svg", "alt": "Four people sit around one table. A chart hangs on the wall behind them.", "caption": "Picture A" }, { "src": "data/stage1/img/video-call.svg", "alt": "A laptop shows a video call with four people, each in a different setting.", "caption": "Picture B" } ],
+      "outline": ["Both pictures show a team meeting, but A is in one room and B is a video call.", "In A it is easier to read reactions and draw ideas. In B people can join from anywhere, though side conversations are lost.", "For a kick-off I would choose A, because new teammates build trust faster in person.", "After that, B is practical for weekly updates."] },
+    { "id": "s8", "type": "Scenario comparison", "prompt": "Compare the two ways of working shown here. What might each say about the project, and what would you change?",
+      "images": [ { "src": "data/stage1/img/late-night.svg", "alt": "One person works alone at a desk at night, with a moon outside the window and papers piled up.", "caption": "Picture A" }, { "src": "data/stage1/img/task-board.svg", "alt": "Two people stand beside a task board with three columns of cards in daylight.", "caption": "Picture B" } ],
+      "outline": ["Picture A shows one person working late alone. Picture B shows a team planning at a board.", "A may suggest poor planning or unshared work. B suggests that everyone can see the progress and the blockers.", "For example, on a board a task stuck for three days is visible, so someone can help before it becomes a late night.", "I would move A's work onto a board like B's and share it out."] }
+  ]
+}

@@ -1,0 +1,1850 @@
+{
+  "challenges": [
+    {
+      "id": "d01",
+      "title": "Price lookup that never ends",
+      "topic": "Binary search",
+      "scenario": "A store searches a sorted price list to find where a price is kept. For some prices the page hangs, and for others it says that the price does not exist.",
+      "input": "A list of prices in ascending order with no duplicates, and a target price.",
+      "output": "The index of the target, counting from 0, or -1 if it is not in the list.",
+      "constraints": [
+        "0 ≤ number of prices ≤ 10,000",
+        "0 ≤ price ≤ 1,000,000"
+      ],
+      "entry": {
+        "cpp": "findPrice",
+        "java": "findPrice",
+        "python": "find_price"
+      },
+      "params": [
+        {
+          "name": "prices",
+          "type": "int[]"
+        },
+        {
+          "name": "target",
+          "type": "int"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "bounds",
+          "title": "Loop boundary",
+          "cause": "The loop runs only while low < high. When one element is left, low equals high and that element is never checked.",
+          "fix": "Use <= so that a range of one element is still searched."
+        },
+        {
+          "pattern": "logic",
+          "title": "Pointer update in binary search",
+          "cause": "When the middle value is too small, low is set to mid. If mid already equals low, nothing changes and the loop never ends.",
+          "fix": "The middle has been checked, so continue from mid + 1."
+        }
+      ],
+      "failing": 1,
+      "tests": [
+        {
+          "args": [[2,5,8,12,16],8],
+          "expected": 2,
+          "note": "The target is exactly in the middle, so the first check finds it."
+        },
+        {
+          "args": [[2,5,8,12,16],16],
+          "expected": 4,
+          "note": "The last element. low sticks at index 3 while high stays at 4."
+        },
+        {
+          "args": [[7],7],
+          "expected": 0,
+          "note": "One element: low equals high from the start."
+        },
+        {
+          "args": [[],3],
+          "expected": -1,
+          "hidden": true,
+          "note": "Empty list: high starts at -1, so the loop must not run."
+        },
+        {
+          "args": [[1,4,9],5],
+          "expected": -1,
+          "hidden": true,
+          "note": "A missing value between two others must end the loop with -1."
+        },
+        {
+          "args": [[10,20,30,40],10],
+          "expected": 0,
+          "hidden": true,
+          "note": "The first element."
+        },
+        {
+          "args": [[1,3],3],
+          "expected": 1,
+          "hidden": true,
+          "note": "Two elements, target on the right. low = mid cannot move past index 0."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int findPrice(vector<int>& prices, int target) {",
+            "    int low = 0;",
+            "    int high = (int)prices.size() - 1;",
+            "    while (low < high) {",
+            "        int mid = low + (high - low) / 2;",
+            "        if (prices[mid] == target) {",
+            "            return mid;",
+            "        }",
+            "        if (prices[mid] < target) {",
+            "            low = mid;",
+            "        } else {",
+            "            high = mid - 1;",
+            "        }",
+            "    }",
+            "    return -1;",
+            "}"
+          ],
+          "fixed": [
+            "int findPrice(vector<int>& prices, int target) {",
+            "    int low = 0;",
+            "    int high = (int)prices.size() - 1;",
+            "    while (low <= high) {",
+            "        int mid = low + (high - low) / 2;",
+            "        if (prices[mid] == target) {",
+            "            return mid;",
+            "        }",
+            "        if (prices[mid] < target) {",
+            "            low = mid + 1;",
+            "        } else {",
+            "            high = mid - 1;",
+            "        }",
+            "    }",
+            "    return -1;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int findPrice(int[] prices, int target) {",
+            "        int low = 0;",
+            "        int high = prices.length - 1;",
+            "        while (low < high) {",
+            "            int mid = low + (high - low) / 2;",
+            "            if (prices[mid] == target) {",
+            "                return mid;",
+            "            }",
+            "            if (prices[mid] < target) {",
+            "                low = mid;",
+            "            } else {",
+            "                high = mid - 1;",
+            "            }",
+            "        }",
+            "        return -1;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int findPrice(int[] prices, int target) {",
+            "        int low = 0;",
+            "        int high = prices.length - 1;",
+            "        while (low <= high) {",
+            "            int mid = low + (high - low) / 2;",
+            "            if (prices[mid] == target) {",
+            "                return mid;",
+            "            }",
+            "            if (prices[mid] < target) {",
+            "                low = mid + 1;",
+            "            } else {",
+            "                high = mid - 1;",
+            "            }",
+            "        }",
+            "        return -1;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def find_price(prices, target):",
+            "    low = 0",
+            "    high = len(prices) - 1",
+            "    while low < high:",
+            "        mid = low + (high - low) // 2",
+            "        if prices[mid] == target:",
+            "            return mid",
+            "        if prices[mid] < target:",
+            "            low = mid",
+            "        else:",
+            "            high = mid - 1",
+            "    return -1"
+          ],
+          "fixed": [
+            "def find_price(prices, target):",
+            "    low = 0",
+            "    high = len(prices) - 1",
+            "    while low <= high:",
+            "        mid = low + (high - low) // 2",
+            "        if prices[mid] == target:",
+            "            return mid",
+            "        if prices[mid] < target:",
+            "            low = mid + 1",
+            "        else:",
+            "            high = mid - 1",
+            "    return -1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d02",
+      "title": "Best run of days in a bad month",
+      "topic": "Sliding window",
+      "scenario": "A dashboard shows the best total profit over any k days in a row. In a month where every day made a loss, it reports 0, which is not the total of any k days.",
+      "input": "A list of daily profits, which may be negative, and a window length k.",
+      "output": "The largest sum of k consecutive values.",
+      "constraints": [
+        "1 ≤ k ≤ number of days ≤ 10,000",
+        "-10,000 ≤ profit ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "bestWindow",
+        "java": "bestWindow",
+        "python": "best_window"
+      },
+      "params": [
+        {
+          "name": "profit",
+          "type": "int[]"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "state",
+          "title": "Wrong starting value",
+          "cause": "best starts at 0. If every window has a negative sum, no window can beat 0, so 0 is returned.",
+          "fix": "Start best with the sum of the first window, which is a real candidate."
+        },
+        {
+          "pattern": "bounds",
+          "title": "Off-by-one index",
+          "cause": "When the window moves to include index i, the day that leaves is i - k. The code subtracts day i - k + 1, which is still inside the window.",
+          "fix": "Subtract the value at i - k."
+        }
+      ],
+      "failing": 1,
+      "tests": [
+        {
+          "args": [[2,1,5,1,3,2],3],
+          "expected": 9,
+          "note": "Mixed values, where the index error changes the total."
+        },
+        {
+          "args": [[-4,-2,-7],1],
+          "expected": -2,
+          "note": "Every value is negative, so the starting value 0 wins wrongly."
+        },
+        {
+          "args": [[4,4,4,4],2],
+          "expected": 8,
+          "note": "All values are equal, so the index error stays hidden."
+        },
+        {
+          "args": [[-5],1],
+          "expected": -5,
+          "hidden": true,
+          "note": "One day, with a loss."
+        },
+        {
+          "args": [[-3,-1,-2,-6],2],
+          "expected": -3,
+          "hidden": true,
+          "note": "All windows are negative."
+        },
+        {
+          "args": [[1,2,3],3],
+          "expected": 6,
+          "hidden": true,
+          "note": "The window covers the whole list, so it never moves."
+        },
+        {
+          "args": [[5,-10,6,7],2],
+          "expected": 13,
+          "hidden": true,
+          "note": "The best window is the last one."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int bestWindow(vector<int>& profit, int k) {",
+            "    int n = profit.size();",
+            "    int windowSum = 0;",
+            "    for (int i = 0; i < k; i++) {",
+            "        windowSum += profit[i];",
+            "    }",
+            "    int best = 0;",
+            "    for (int i = k; i < n; i++) {",
+            "        windowSum += profit[i] - profit[i - k + 1];",
+            "        best = max(best, windowSum);",
+            "    }",
+            "    return best;",
+            "}"
+          ],
+          "fixed": [
+            "int bestWindow(vector<int>& profit, int k) {",
+            "    int n = profit.size();",
+            "    int windowSum = 0;",
+            "    for (int i = 0; i < k; i++) {",
+            "        windowSum += profit[i];",
+            "    }",
+            "    int best = windowSum;",
+            "    for (int i = k; i < n; i++) {",
+            "        windowSum += profit[i] - profit[i - k];",
+            "        best = max(best, windowSum);",
+            "    }",
+            "    return best;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int bestWindow(int[] profit, int k) {",
+            "        int n = profit.length;",
+            "        int windowSum = 0;",
+            "        for (int i = 0; i < k; i++) {",
+            "            windowSum += profit[i];",
+            "        }",
+            "        int best = 0;",
+            "        for (int i = k; i < n; i++) {",
+            "            windowSum += profit[i] - profit[i - k + 1];",
+            "            best = Math.max(best, windowSum);",
+            "        }",
+            "        return best;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int bestWindow(int[] profit, int k) {",
+            "        int n = profit.length;",
+            "        int windowSum = 0;",
+            "        for (int i = 0; i < k; i++) {",
+            "            windowSum += profit[i];",
+            "        }",
+            "        int best = windowSum;",
+            "        for (int i = k; i < n; i++) {",
+            "            windowSum += profit[i] - profit[i - k];",
+            "            best = Math.max(best, windowSum);",
+            "        }",
+            "        return best;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def best_window(profit, k):",
+            "    n = len(profit)",
+            "    window_sum = 0",
+            "    for i in range(k):",
+            "        window_sum += profit[i]",
+            "    best = 0",
+            "    for i in range(k, n):",
+            "        window_sum += profit[i] - profit[i - k + 1]",
+            "        best = max(best, window_sum)",
+            "    return best"
+          ],
+          "fixed": [
+            "def best_window(profit, k):",
+            "    n = len(profit)",
+            "    window_sum = 0",
+            "    for i in range(k):",
+            "        window_sum += profit[i]",
+            "    best = window_sum",
+            "    for i in range(k, n):",
+            "        window_sum += profit[i] - profit[i - k]",
+            "        best = max(best, window_sum)",
+            "    return best"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d03",
+      "title": "Palindrome check that trips on punctuation",
+      "topic": "Strings",
+      "scenario": "A word game accepts phrases that read the same in both directions, ignoring case, spaces and punctuation. It rejects “leveL” and crashes on “.,!”.",
+      "input": "A string of printable ASCII characters. It may be empty.",
+      "output": "true if the letters and digits read the same in both directions, otherwise false. Text with no letters or digits counts as true.",
+      "constraints": [
+        "0 ≤ length ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "isPalindrome",
+        "java": "isPalindrome",
+        "python": "is_palindrome"
+      },
+      "params": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": "bool",
+      "bugs": [
+        {
+          "pattern": "edge",
+          "title": "Index out of bounds",
+          "cause": "The loop that skips punctuation from the left never compares left with right. In a text with no letters it runs past the end.",
+          "fix": "Stop skipping when left reaches right."
+        },
+        {
+          "pattern": "logic",
+          "title": "Case handled on one side only",
+          "cause": "The left character is made lower case, but the right one is not, so “l” on the left does not match “L” on the right.",
+          "fix": "Make both sides lower case."
+        }
+      ],
+      "failing": 2,
+      "tests": [
+        {
+          "args": ["level"],
+          "expected": true,
+          "note": "All lower case and no punctuation, so both bugs stay hidden."
+        },
+        {
+          "args": ["leveL"],
+          "expected": true,
+          "note": "The capital L is on the right side, which is never made lower case."
+        },
+        {
+          "args": [".,!"],
+          "expected": true,
+          "note": "No letters at all, so the left index runs past the end."
+        },
+        {
+          "args": [""],
+          "expected": true,
+          "hidden": true,
+          "note": "Empty text: right starts at -1."
+        },
+        {
+          "args": ["No lemon, no melon"],
+          "expected": true,
+          "hidden": true,
+          "note": "Mixed case, spaces and a comma."
+        },
+        {
+          "args": ["raceCaR"],
+          "expected": true,
+          "hidden": true,
+          "note": "The capital R is on the right side."
+        },
+        {
+          "args": ["ab"],
+          "expected": false,
+          "hidden": true,
+          "note": "A plain non-palindrome must stay false."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "bool isPalindrome(string text) {",
+            "    int left = 0;",
+            "    int right = (int)text.size() - 1;",
+            "    while (left < right) {",
+            "        while (!isalnum(text[left])) {",
+            "            left++;",
+            "        }",
+            "        while (left < right && !isalnum(text[right])) {",
+            "            right--;",
+            "        }",
+            "        if (tolower(text[left]) != text[right]) {",
+            "            return false;",
+            "        }",
+            "        left++;",
+            "        right--;",
+            "    }",
+            "    return true;",
+            "}"
+          ],
+          "fixed": [
+            "bool isPalindrome(string text) {",
+            "    int left = 0;",
+            "    int right = (int)text.size() - 1;",
+            "    while (left < right) {",
+            "        while (left < right && !isalnum(text[left])) {",
+            "            left++;",
+            "        }",
+            "        while (left < right && !isalnum(text[right])) {",
+            "            right--;",
+            "        }",
+            "        if (tolower(text[left]) != tolower(text[right])) {",
+            "            return false;",
+            "        }",
+            "        left++;",
+            "        right--;",
+            "    }",
+            "    return true;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static boolean isPalindrome(String text) {",
+            "        int left = 0;",
+            "        int right = text.length() - 1;",
+            "        while (left < right) {",
+            "            while (!Character.isLetterOrDigit(text.charAt(left))) {",
+            "                left++;",
+            "            }",
+            "            while (left < right && !Character.isLetterOrDigit(text.charAt(right))) {",
+            "                right--;",
+            "            }",
+            "            if (Character.toLowerCase(text.charAt(left)) != text.charAt(right)) {",
+            "                return false;",
+            "            }",
+            "            left++;",
+            "            right--;",
+            "        }",
+            "        return true;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static boolean isPalindrome(String text) {",
+            "        int left = 0;",
+            "        int right = text.length() - 1;",
+            "        while (left < right) {",
+            "            while (left < right && !Character.isLetterOrDigit(text.charAt(left))) {",
+            "                left++;",
+            "            }",
+            "            while (left < right && !Character.isLetterOrDigit(text.charAt(right))) {",
+            "                right--;",
+            "            }",
+            "            if (Character.toLowerCase(text.charAt(left)) != Character.toLowerCase(text.charAt(right))) {",
+            "                return false;",
+            "            }",
+            "            left++;",
+            "            right--;",
+            "        }",
+            "        return true;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def is_palindrome(text):",
+            "    left = 0",
+            "    right = len(text) - 1",
+            "    while left < right:",
+            "        while not text[left].isalnum():",
+            "            left += 1",
+            "        while left < right and not text[right].isalnum():",
+            "            right -= 1",
+            "        if text[left].lower() != text[right]:",
+            "            return False",
+            "        left += 1",
+            "        right -= 1",
+            "    return True"
+          ],
+          "fixed": [
+            "def is_palindrome(text):",
+            "    left = 0",
+            "    right = len(text) - 1",
+            "    while left < right:",
+            "        while left < right and not text[left].isalnum():",
+            "            left += 1",
+            "        while left < right and not text[right].isalnum():",
+            "            right -= 1",
+            "        if text[left].lower() != text[right].lower():",
+            "            return False",
+            "        left += 1",
+            "        right -= 1",
+            "    return True"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d04",
+      "title": "The runner-up score",
+      "topic": "Arrays",
+      "scenario": "A quiz site shows the second highest distinct score. When two players tie for first place, it shows the top score twice.",
+      "input": "A list of scores, which may be negative.",
+      "output": "The second largest distinct value. If all the values are the same, return that value.",
+      "constraints": [
+        "1 ≤ number of scores ≤ 10,000",
+        "-10,000 ≤ score ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "secondLargest",
+        "java": "secondLargest",
+        "python": "second_largest"
+      },
+      "params": [
+        {
+          "name": "scores",
+          "type": "int[]"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "state",
+          "title": "Wrong starting value",
+          "cause": "second starts as the first score. If the first score is also the largest, nothing smaller can replace it.",
+          "fix": "Start second below every possible score."
+        },
+        {
+          "pattern": "logic",
+          "title": "Duplicate not excluded",
+          "cause": "A score equal to first is still greater than second, so a tie for first place is stored as the second value.",
+          "fix": "Accept a score as second only if it is also less than first."
+        }
+      ],
+      "failing": 1,
+      "tests": [
+        {
+          "args": [[3,9,5]],
+          "expected": 5,
+          "note": "The largest is not first in the list, and there are no ties."
+        },
+        {
+          "args": [[9,9,4]],
+          "expected": 4,
+          "note": "A tie for first place at the start."
+        },
+        {
+          "args": [[8,3,6]],
+          "expected": 6,
+          "note": "The largest score comes first."
+        },
+        {
+          "args": [[5]],
+          "expected": 5,
+          "hidden": true,
+          "note": "One score."
+        },
+        {
+          "args": [[7,7,7]],
+          "expected": 7,
+          "hidden": true,
+          "note": "All scores are the same."
+        },
+        {
+          "args": [[-2,-8,-5]],
+          "expected": -5,
+          "hidden": true,
+          "note": "All scores are negative."
+        },
+        {
+          "args": [[1,2,2]],
+          "expected": 1,
+          "hidden": true,
+          "note": "The tie for first place comes at the end."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int secondLargest(vector<int>& scores) {",
+            "    int first = scores[0];",
+            "    int second = scores[0];",
+            "    for (int score : scores) {",
+            "        if (score > first) {",
+            "            second = first;",
+            "            first = score;",
+            "        } else if (score > second) {",
+            "            second = score;",
+            "        }",
+            "    }",
+            "    if (second == INT_MIN) {",
+            "        return first;",
+            "    }",
+            "    return second;",
+            "}"
+          ],
+          "fixed": [
+            "int secondLargest(vector<int>& scores) {",
+            "    int first = scores[0];",
+            "    int second = INT_MIN;",
+            "    for (int score : scores) {",
+            "        if (score > first) {",
+            "            second = first;",
+            "            first = score;",
+            "        } else if (score > second && score < first) {",
+            "            second = score;",
+            "        }",
+            "    }",
+            "    if (second == INT_MIN) {",
+            "        return first;",
+            "    }",
+            "    return second;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int secondLargest(int[] scores) {",
+            "        int first = scores[0];",
+            "        int second = scores[0];",
+            "        for (int score : scores) {",
+            "            if (score > first) {",
+            "                second = first;",
+            "                first = score;",
+            "            } else if (score > second) {",
+            "                second = score;",
+            "            }",
+            "        }",
+            "        if (second == Integer.MIN_VALUE) {",
+            "            return first;",
+            "        }",
+            "        return second;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int secondLargest(int[] scores) {",
+            "        int first = scores[0];",
+            "        int second = Integer.MIN_VALUE;",
+            "        for (int score : scores) {",
+            "            if (score > first) {",
+            "                second = first;",
+            "                first = score;",
+            "            } else if (score > second && score < first) {",
+            "                second = score;",
+            "            }",
+            "        }",
+            "        if (second == Integer.MIN_VALUE) {",
+            "            return first;",
+            "        }",
+            "        return second;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def second_largest(scores):",
+            "    first = scores[0]",
+            "    second = scores[0]",
+            "    for score in scores:",
+            "        if score > first:",
+            "            second = first",
+            "            first = score",
+            "        elif score > second:",
+            "            second = score",
+            "    if second == float(\"-inf\"):",
+            "        return first",
+            "    return second"
+          ],
+          "fixed": [
+            "def second_largest(scores):",
+            "    first = scores[0]",
+            "    second = float(\"-inf\")",
+            "    for score in scores:",
+            "        if score > first:",
+            "            second = first",
+            "            first = score",
+            "        elif score > second and score < first:",
+            "            second = score",
+            "    if second == float(\"-inf\"):",
+            "        return first",
+            "    return second"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d05",
+      "title": "Playlist reversal that loses songs",
+      "topic": "Linked lists",
+      "scenario": "A music app reverses a playlist stored as a linked list. After the reversal only one song is left.",
+      "input": "The head of a singly linked list, or null for an empty list. Node has the fields val and next, and is already defined.",
+      "output": "The head of the reversed list.",
+      "constraints": [
+        "0 ≤ number of nodes ≤ 5,000",
+        "Reverse the links in place"
+      ],
+      "entry": {
+        "cpp": "reverseList",
+        "java": "reverseList",
+        "python": "reverse_list"
+      },
+      "params": [
+        {
+          "name": "head",
+          "type": "list"
+        }
+      ],
+      "returns": "list",
+      "bugs": [
+        {
+          "pattern": "logic",
+          "title": "Lost pointer",
+          "cause": "curr.next is overwritten before it is saved, so the rest of the list can no longer be reached.",
+          "fix": "Save the next node first, then reverse the link."
+        },
+        {
+          "pattern": "logic",
+          "title": "Wrong node returned",
+          "cause": "head was the first node, so after the reversal it is the last one. Returning it gives a list of one.",
+          "fix": "Return prev, which stops on the new first node."
+        }
+      ],
+      "failing": 0,
+      "tests": [
+        {
+          "args": [[1,2,3]],
+          "expected": [3,2,1],
+          "note": "Three nodes. The link to 2 is lost in the first pass."
+        },
+        {
+          "args": [[7]],
+          "expected": [7],
+          "note": "One node: head and prev are the same, so the bugs stay hidden."
+        },
+        {
+          "args": [[4,5]],
+          "expected": [5,4],
+          "note": "The shortest list that shows both bugs."
+        },
+        {
+          "args": [[]],
+          "expected": [],
+          "hidden": true,
+          "note": "Empty list: return null without reading a node."
+        },
+        {
+          "args": [[1,1,2,2]],
+          "expected": [2,2,1,1],
+          "hidden": true,
+          "note": "Repeated values."
+        },
+        {
+          "args": [[-1,0,1,2,3,4]],
+          "expected": [4,3,2,1,0,-1],
+          "hidden": true,
+          "note": "A longer list."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "Node* reverseList(Node* head) {",
+            "    Node* prev = nullptr;",
+            "    Node* curr = head;",
+            "    while (curr != nullptr) {",
+            "        curr->next = prev;",
+            "        Node* nextNode = curr->next;",
+            "        prev = curr;",
+            "        curr = nextNode;",
+            "    }",
+            "    return head;",
+            "}"
+          ],
+          "fixed": [
+            "Node* reverseList(Node* head) {",
+            "    Node* prev = nullptr;",
+            "    Node* curr = head;",
+            "    while (curr != nullptr) {",
+            "        Node* nextNode = curr->next;",
+            "        curr->next = prev;",
+            "        prev = curr;",
+            "        curr = nextNode;",
+            "    }",
+            "    return prev;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static Node reverseList(Node head) {",
+            "        Node prev = null;",
+            "        Node curr = head;",
+            "        while (curr != null) {",
+            "            curr.next = prev;",
+            "            Node nextNode = curr.next;",
+            "            prev = curr;",
+            "            curr = nextNode;",
+            "        }",
+            "        return head;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static Node reverseList(Node head) {",
+            "        Node prev = null;",
+            "        Node curr = head;",
+            "        while (curr != null) {",
+            "            Node nextNode = curr.next;",
+            "            curr.next = prev;",
+            "            prev = curr;",
+            "            curr = nextNode;",
+            "        }",
+            "        return prev;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def reverse_list(head):",
+            "    prev = None",
+            "    curr = head",
+            "    while curr is not None:",
+            "        curr.next = prev",
+            "        next_node = curr.next",
+            "        prev = curr",
+            "        curr = next_node",
+            "    return head"
+          ],
+          "fixed": [
+            "def reverse_list(head):",
+            "    prev = None",
+            "    curr = head",
+            "    while curr is not None:",
+            "        next_node = curr.next",
+            "        curr.next = prev",
+            "        prev = curr",
+            "        curr = next_node",
+            "    return prev"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d06",
+      "title": "Fibonacci with a memory problem",
+      "topic": "Recursion and memoization",
+      "scenario": "A teammate added a memo table to a recursive Fibonacci function. It fails for even small inputs, and the table does not seem to make it faster.",
+      "input": "An integer n.",
+      "output": "The n-th Fibonacci number, where fib(0) = 0, fib(1) = 1 and fib(n) = fib(n - 1) + fib(n - 2).",
+      "constraints": [
+        "0 ≤ n ≤ 70",
+        "Each value should be calculated only once"
+      ],
+      "entry": {
+        "cpp": "fib",
+        "java": "fib",
+        "python": "fib"
+      },
+      "params": [
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "returns": "long",
+      "bugs": [
+        {
+          "pattern": "recursion",
+          "title": "Missing base case",
+          "cause": "Only n = 1 stops the recursion. A call with n = 2 reaches fib(0), which calls fib(-1), and so on below zero.",
+          "fix": "Stop for every n up to 1. Returning n gives 0 and 1."
+        },
+        {
+          "pattern": "state",
+          "title": "Result never stored",
+          "cause": "The memo table is read but never written, so the same values are calculated again and again. n = 45 would need billions of calls.",
+          "fix": "Store the result in the table before returning it."
+        }
+      ],
+      "failing": 1,
+      "tests": [
+        {
+          "args": [1],
+          "expected": 1,
+          "note": "The only input that the broken base case handles."
+        },
+        {
+          "args": [2],
+          "expected": 1,
+          "note": "The first call that reaches n = 0."
+        },
+        {
+          "args": [10],
+          "expected": 55,
+          "note": "A typical value."
+        },
+        {
+          "args": [0],
+          "expected": 0,
+          "hidden": true,
+          "note": "The smallest input."
+        },
+        {
+          "args": [45],
+          "expected": 1134903170,
+          "hidden": true,
+          "note": "Too slow without the memo table."
+        },
+        {
+          "args": [70],
+          "expected": 190392490709135,
+          "hidden": true,
+          "note": "The largest input. It needs a 64-bit result."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "long long fibMemo(int n, vector<long long>& memo) {",
+            "    if (n == 1) {",
+            "        return n;",
+            "    }",
+            "    if (memo[n] != -1) {",
+            "        return memo[n];",
+            "    }",
+            "    long long result = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);",
+            "    return result;",
+            "}",
+            "",
+            "long long fib(int n) {",
+            "    vector<long long> memo(n + 1, -1);",
+            "    return fibMemo(n, memo);",
+            "}"
+          ],
+          "fixed": [
+            "long long fibMemo(int n, vector<long long>& memo) {",
+            "    if (n <= 1) {",
+            "        return n;",
+            "    }",
+            "    if (memo[n] != -1) {",
+            "        return memo[n];",
+            "    }",
+            "    long long result = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);",
+            "    memo[n] = result;",
+            "    return result;",
+            "}",
+            "",
+            "long long fib(int n) {",
+            "    vector<long long> memo(n + 1, -1);",
+            "    return fibMemo(n, memo);",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static long fibMemo(int n, long[] memo) {",
+            "        if (n == 1) {",
+            "            return n;",
+            "        }",
+            "        if (memo[n] != 0) {",
+            "            return memo[n];",
+            "        }",
+            "        long result = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);",
+            "        return result;",
+            "    }",
+            "",
+            "    static long fib(int n) {",
+            "        long[] memo = new long[n + 1];",
+            "        return fibMemo(n, memo);",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static long fibMemo(int n, long[] memo) {",
+            "        if (n <= 1) {",
+            "            return n;",
+            "        }",
+            "        if (memo[n] != 0) {",
+            "            return memo[n];",
+            "        }",
+            "        long result = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);",
+            "        memo[n] = result;",
+            "        return result;",
+            "    }",
+            "",
+            "    static long fib(int n) {",
+            "        long[] memo = new long[n + 1];",
+            "        return fibMemo(n, memo);",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def fib_memo(n, memo):",
+            "    if n == 1:",
+            "        return n",
+            "    if n in memo:",
+            "        return memo[n]",
+            "    result = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)",
+            "    return result",
+            "",
+            "",
+            "def fib(n):",
+            "    memo = {}",
+            "    return fib_memo(n, memo)"
+          ],
+          "fixed": [
+            "def fib_memo(n, memo):",
+            "    if n <= 1:",
+            "        return n",
+            "    if n in memo:",
+            "        return memo[n]",
+            "    result = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)",
+            "    memo[n] = result",
+            "    return result",
+            "",
+            "",
+            "def fib(n):",
+            "    memo = {}",
+            "    return fib_memo(n, memo)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d07",
+      "title": "Seating chart diagonals",
+      "topic": "Matrix traversal",
+      "scenario": "A theatre adds up the prices on both diagonals of a square seating chart. The program crashes on every chart, and a first repair still gave the wrong total for a 3 × 3 chart.",
+      "input": "A square grid of integers with n rows and n columns.",
+      "output": "The sum of both diagonals. If n is odd, the centre seat counts only once.",
+      "constraints": [
+        "1 ≤ n ≤ 100",
+        "-1,000 ≤ value ≤ 1,000"
+      ],
+      "entry": {
+        "cpp": "diagonalSum",
+        "java": "diagonalSum",
+        "python": "diagonal_sum"
+      },
+      "params": [
+        {
+          "name": "grid",
+          "type": "int[][]"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "bounds",
+          "title": "Index out of bounds",
+          "cause": "In row 0, column n - i is column n, but the last column is n - 1.",
+          "fix": "Use n - 1 - i for the second diagonal."
+        },
+        {
+          "pattern": "operator",
+          "title": "Inverted condition",
+          "cause": "The centre seat is shared only when n is odd, but the code removes it when n is even.",
+          "fix": "Test for odd n: n % 2 != 0."
+        }
+      ],
+      "failing": 1,
+      "tests": [
+        {
+          "args": [[[1,2],[3,4]]],
+          "expected": 10,
+          "note": "Even size: there is no shared centre."
+        },
+        {
+          "args": [[[1,2,3],[4,5,6],[7,8,9]]],
+          "expected": 25,
+          "note": "Odd size: the centre 5 is on both diagonals."
+        },
+        {
+          "args": [[[5]]],
+          "expected": 5,
+          "hidden": true,
+          "note": "One seat is on both diagonals."
+        },
+        {
+          "args": [[[1,0,0,1],[0,1,1,0],[0,1,1,0],[1,0,0,1]]],
+          "expected": 8,
+          "hidden": true,
+          "note": "A larger even size."
+        },
+        {
+          "args": [[[-1,2,-3],[4,-5,6],[-7,8,-9]]],
+          "expected": -25,
+          "hidden": true,
+          "note": "Negative values."
+        },
+        {
+          "args": [[[0,0],[0,0]]],
+          "expected": 0,
+          "hidden": true,
+          "note": "All zeros."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int diagonalSum(vector<vector<int>>& grid) {",
+            "    int n = grid.size();",
+            "    int total = 0;",
+            "    for (int i = 0; i < n; i++) {",
+            "        total += grid[i][i];",
+            "        total += grid[i][n - i];",
+            "    }",
+            "    if (n % 2 == 0) {",
+            "        total -= grid[n / 2][n / 2];",
+            "    }",
+            "    return total;",
+            "}"
+          ],
+          "fixed": [
+            "int diagonalSum(vector<vector<int>>& grid) {",
+            "    int n = grid.size();",
+            "    int total = 0;",
+            "    for (int i = 0; i < n; i++) {",
+            "        total += grid[i][i];",
+            "        total += grid[i][n - 1 - i];",
+            "    }",
+            "    if (n % 2 != 0) {",
+            "        total -= grid[n / 2][n / 2];",
+            "    }",
+            "    return total;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int diagonalSum(int[][] grid) {",
+            "        int n = grid.length;",
+            "        int total = 0;",
+            "        for (int i = 0; i < n; i++) {",
+            "            total += grid[i][i];",
+            "            total += grid[i][n - i];",
+            "        }",
+            "        if (n % 2 == 0) {",
+            "            total -= grid[n / 2][n / 2];",
+            "        }",
+            "        return total;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int diagonalSum(int[][] grid) {",
+            "        int n = grid.length;",
+            "        int total = 0;",
+            "        for (int i = 0; i < n; i++) {",
+            "            total += grid[i][i];",
+            "            total += grid[i][n - 1 - i];",
+            "        }",
+            "        if (n % 2 != 0) {",
+            "            total -= grid[n / 2][n / 2];",
+            "        }",
+            "        return total;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def diagonal_sum(grid):",
+            "    n = len(grid)",
+            "    total = 0",
+            "    for i in range(n):",
+            "        total += grid[i][i]",
+            "        total += grid[i][n - i]",
+            "    if n % 2 == 0:",
+            "        total -= grid[n // 2][n // 2]",
+            "    return total"
+          ],
+          "fixed": [
+            "def diagonal_sum(grid):",
+            "    n = len(grid)",
+            "    total = 0",
+            "    for i in range(n):",
+            "        total += grid[i][i]",
+            "        total += grid[i][n - 1 - i]",
+            "    if n % 2 != 0:",
+            "        total -= grid[n // 2][n // 2]",
+            "    return total"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d08",
+      "title": "First unique character",
+      "topic": "Hashing",
+      "scenario": "A form checks an ID for its first character that appears only once. The code does not compile. Once that is repaired, repeated characters are still treated as unique.",
+      "input": "A string of lower-case letters. It may be empty.",
+      "output": "The index of the first character that appears exactly once, or -1 if there is none.",
+      "constraints": [
+        "0 ≤ length ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "firstUnique",
+        "java": "firstUnique",
+        "python": "first_unique"
+      },
+      "params": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "syntax",
+          "title": "Syntax error",
+          "cause": "A statement is not finished, so the code cannot run at all.",
+          "fix": "Add the missing semicolon, or the colon in Python."
+        },
+        {
+          "pattern": "state",
+          "title": "Count is overwritten",
+          "cause": "Each time a character is seen, its count is set to 1 instead of being increased, so no count goes above 1.",
+          "fix": "Add 1 to the current count."
+        },
+        {
+          "pattern": "edge",
+          "title": "Wrong value for “not found”",
+          "cause": "If every character repeats, the function returns 0, which is a valid index.",
+          "fix": "Return -1, as the specification says."
+        }
+      ],
+      "failing": 0,
+      "tests": [
+        {
+          "args": ["swiss"],
+          "expected": 1,
+          "note": "“s” repeats, so the answer is “w” at index 1."
+        },
+        {
+          "args": ["aabb"],
+          "expected": -1,
+          "note": "No unique character, so the answer is -1."
+        },
+        {
+          "args": ["code"],
+          "expected": 0,
+          "note": "Every character is unique."
+        },
+        {
+          "args": [""],
+          "expected": -1,
+          "hidden": true,
+          "note": "Empty text has no unique character."
+        },
+        {
+          "args": ["z"],
+          "expected": 0,
+          "hidden": true,
+          "note": "One character."
+        },
+        {
+          "args": ["aabbc"],
+          "expected": 4,
+          "hidden": true,
+          "note": "The unique character is the last one."
+        },
+        {
+          "args": ["abcabcd"],
+          "expected": 6,
+          "hidden": true,
+          "note": "Repeats that are far apart."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int firstUnique(string text) {",
+            "    unordered_map<char, int> counts;",
+            "    for (char c : text) {",
+            "        counts[c] = 1",
+            "    }",
+            "    for (int i = 0; i < (int)text.size(); i++) {",
+            "        if (counts[text[i]] == 1) {",
+            "            return i;",
+            "        }",
+            "    }",
+            "    return 0;",
+            "}"
+          ],
+          "fixed": [
+            "int firstUnique(string text) {",
+            "    unordered_map<char, int> counts;",
+            "    for (char c : text) {",
+            "        counts[c] += 1;",
+            "    }",
+            "    for (int i = 0; i < (int)text.size(); i++) {",
+            "        if (counts[text[i]] == 1) {",
+            "            return i;",
+            "        }",
+            "    }",
+            "    return -1;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int firstUnique(String text) {",
+            "        Map<Character, Integer> counts = new HashMap<>();",
+            "        for (char c : text.toCharArray()) {",
+            "            counts.put(c, 1)",
+            "        }",
+            "        for (int i = 0; i < text.length(); i++) {",
+            "            if (counts.get(text.charAt(i)) == 1) {",
+            "                return i;",
+            "            }",
+            "        }",
+            "        return 0;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int firstUnique(String text) {",
+            "        Map<Character, Integer> counts = new HashMap<>();",
+            "        for (char c : text.toCharArray()) {",
+            "            counts.put(c, counts.getOrDefault(c, 0) + 1);",
+            "        }",
+            "        for (int i = 0; i < text.length(); i++) {",
+            "            if (counts.get(text.charAt(i)) == 1) {",
+            "                return i;",
+            "            }",
+            "        }",
+            "        return -1;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def first_unique(text):",
+            "    counts = {}",
+            "    for c in text",
+            "        counts[c] = 1",
+            "    for i in range(len(text)):",
+            "        if counts[text[i]] == 1:",
+            "            return i",
+            "    return 0"
+          ],
+          "fixed": [
+            "def first_unique(text):",
+            "    counts = {}",
+            "    for c in text:",
+            "        counts[c] = counts.get(c, 0) + 1",
+            "    for i in range(len(text)):",
+            "        if counts[text[i]] == 1:",
+            "            return i",
+            "    return -1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d09",
+      "title": "Merging two sorted queues",
+      "topic": "Merge sort",
+      "scenario": "Two help-desk queues, each sorted by ticket number, are merged into one. The program crashes as soon as one queue runs out, and tickets sometimes go missing.",
+      "input": "Two lists of integers, each in ascending order. Either may be empty.",
+      "output": "One list with all the values in ascending order.",
+      "constraints": [
+        "0 ≤ length of each list ≤ 5,000",
+        "Values may repeat"
+      ],
+      "entry": {
+        "cpp": "mergeQueues",
+        "java": "mergeQueues",
+        "python": "merge_queues"
+      },
+      "params": [
+        {
+          "name": "a",
+          "type": "int[]"
+        },
+        {
+          "name": "b",
+          "type": "int[]"
+        }
+      ],
+      "returns": "int[]",
+      "bugs": [
+        {
+          "pattern": "operator",
+          "title": "Wrong logical operator",
+          "cause": "The main loop compares a[i] with b[j], so both must exist. With “or”, it continues after one list has run out and reads past its end.",
+          "fix": "Use “and”, so that the loop stops when either list ends."
+        },
+        {
+          "pattern": "bounds",
+          "title": "Off-by-one in the leftover loop",
+          "cause": "The loop that copies the rest of b stops at m - 1, so the last value of b is lost.",
+          "fix": "Continue while j < m."
+        }
+      ],
+      "failing": 0,
+      "tests": [
+        {
+          "args": [[1,4,6],[2,3,9]],
+          "expected": [1,2,3,4,6,9],
+          "note": "b still has a value left when a runs out."
+        },
+        {
+          "args": [[1,2],[]],
+          "expected": [1,2],
+          "note": "One queue is empty."
+        },
+        {
+          "args": [[],[5]],
+          "expected": [5],
+          "note": "Only b has a value, and it is also the last one."
+        },
+        {
+          "args": [[],[]],
+          "expected": [],
+          "hidden": true,
+          "note": "Both queues are empty."
+        },
+        {
+          "args": [[1,1],[1]],
+          "expected": [1,1,1],
+          "hidden": true,
+          "note": "Repeated values."
+        },
+        {
+          "args": [[7,8],[1,2]],
+          "expected": [1,2,7,8],
+          "hidden": true,
+          "note": "All of b comes first."
+        },
+        {
+          "args": [[-3,0],[-5,4,10]],
+          "expected": [-5,-3,0,4,10],
+          "hidden": true,
+          "note": "Negative values, and two left over in b."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "vector<int> mergeQueues(vector<int>& a, vector<int>& b) {",
+            "    int n = a.size(), m = b.size();",
+            "    int i = 0, j = 0;",
+            "    vector<int> merged;",
+            "    while (i < n || j < m) {",
+            "        if (a[i] <= b[j]) {",
+            "            merged.push_back(a[i++]);",
+            "        } else {",
+            "            merged.push_back(b[j++]);",
+            "        }",
+            "    }",
+            "    while (i < n) {",
+            "        merged.push_back(a[i++]);",
+            "    }",
+            "    while (j < m - 1) {",
+            "        merged.push_back(b[j++]);",
+            "    }",
+            "    return merged;",
+            "}"
+          ],
+          "fixed": [
+            "vector<int> mergeQueues(vector<int>& a, vector<int>& b) {",
+            "    int n = a.size(), m = b.size();",
+            "    int i = 0, j = 0;",
+            "    vector<int> merged;",
+            "    while (i < n && j < m) {",
+            "        if (a[i] <= b[j]) {",
+            "            merged.push_back(a[i++]);",
+            "        } else {",
+            "            merged.push_back(b[j++]);",
+            "        }",
+            "    }",
+            "    while (i < n) {",
+            "        merged.push_back(a[i++]);",
+            "    }",
+            "    while (j < m) {",
+            "        merged.push_back(b[j++]);",
+            "    }",
+            "    return merged;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int[] mergeQueues(int[] a, int[] b) {",
+            "        int n = a.length, m = b.length;",
+            "        int i = 0, j = 0, k = 0;",
+            "        int[] merged = new int[n + m];",
+            "        while (i < n || j < m) {",
+            "            if (a[i] <= b[j]) {",
+            "                merged[k++] = a[i++];",
+            "            } else {",
+            "                merged[k++] = b[j++];",
+            "            }",
+            "        }",
+            "        while (i < n) {",
+            "            merged[k++] = a[i++];",
+            "        }",
+            "        while (j < m - 1) {",
+            "            merged[k++] = b[j++];",
+            "        }",
+            "        return merged;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int[] mergeQueues(int[] a, int[] b) {",
+            "        int n = a.length, m = b.length;",
+            "        int i = 0, j = 0, k = 0;",
+            "        int[] merged = new int[n + m];",
+            "        while (i < n && j < m) {",
+            "            if (a[i] <= b[j]) {",
+            "                merged[k++] = a[i++];",
+            "            } else {",
+            "                merged[k++] = b[j++];",
+            "            }",
+            "        }",
+            "        while (i < n) {",
+            "            merged[k++] = a[i++];",
+            "        }",
+            "        while (j < m) {",
+            "            merged[k++] = b[j++];",
+            "        }",
+            "        return merged;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def merge_queues(a, b):",
+            "    n, m = len(a), len(b)",
+            "    i, j = 0, 0",
+            "    merged = []",
+            "    while i < n or j < m:",
+            "        if a[i] <= b[j]:",
+            "            merged.append(a[i])",
+            "            i += 1",
+            "        else:",
+            "            merged.append(b[j])",
+            "            j += 1",
+            "    while i < n:",
+            "        merged.append(a[i])",
+            "        i += 1",
+            "    while j < m - 1:",
+            "        merged.append(b[j])",
+            "        j += 1",
+            "    return merged"
+          ],
+          "fixed": [
+            "def merge_queues(a, b):",
+            "    n, m = len(a), len(b)",
+            "    i, j = 0, 0",
+            "    merged = []",
+            "    while i < n and j < m:",
+            "        if a[i] <= b[j]:",
+            "            merged.append(a[i])",
+            "            i += 1",
+            "        else:",
+            "            merged.append(b[j])",
+            "            j += 1",
+            "    while i < n:",
+            "        merged.append(a[i])",
+            "        i += 1",
+            "    while j < m:",
+            "        merged.append(b[j])",
+            "        j += 1",
+            "    return merged"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d10",
+      "title": "Fitting meetings into one room",
+      "topic": "Greedy scheduling",
+      "scenario": "An office tool finds how many meetings one room can hold. One long early meeting makes it reject several short ones, and it refuses meetings that start exactly when another ends.",
+      "input": "A list of meetings, each given as [start, end].",
+      "output": "The largest number of meetings that do not overlap. A meeting may start at the moment another one ends.",
+      "constraints": [
+        "0 ≤ number of meetings ≤ 5,000",
+        "0 ≤ start < end ≤ 1,440"
+      ],
+      "entry": {
+        "cpp": "maxMeetings",
+        "java": "maxMeetings",
+        "python": "max_meetings"
+      },
+      "params": [
+        {
+          "name": "meetings",
+          "type": "int[][]"
+        }
+      ],
+      "returns": "int",
+      "bugs": [
+        {
+          "pattern": "logic",
+          "title": "Wrong sort key",
+          "cause": "The meetings are sorted by start time. One long meeting that starts early then blocks everything after it.",
+          "fix": "Sort by end time, so that the room is free again as early as possible."
+        },
+        {
+          "pattern": "bounds",
+          "title": "Boundary comparison",
+          "cause": "“>” rejects a meeting that starts at the moment the last one ends, although this is allowed.",
+          "fix": "Use >= to compare the start with the last end."
+        }
+      ],
+      "failing": 0,
+      "tests": [
+        {
+          "args": [[[0,100],[10,20],[30,40]]],
+          "expected": 2,
+          "note": "One long meeting starts first and blocks the other two."
+        },
+        {
+          "args": [[[1,3],[3,5]]],
+          "expected": 2,
+          "note": "The second starts exactly when the first ends."
+        },
+        {
+          "args": [[[1,2],[4,6]]],
+          "expected": 2,
+          "note": "No contact and no overlap, so both bugs stay hidden."
+        },
+        {
+          "args": [[]],
+          "expected": 0,
+          "hidden": true,
+          "note": "No meetings."
+        },
+        {
+          "args": [[[5,9]]],
+          "expected": 1,
+          "hidden": true,
+          "note": "One meeting."
+        },
+        {
+          "args": [[[1,4],[2,3],[3,6],[6,8]]],
+          "expected": 3,
+          "hidden": true,
+          "note": "Mixed order with meetings that touch."
+        },
+        {
+          "args": [[[0,5],[0,5],[0,5]]],
+          "expected": 1,
+          "hidden": true,
+          "note": "Identical meetings."
+        }
+      ],
+      "code": {
+        "cpp": {
+          "broken": [
+            "int maxMeetings(vector<vector<int>>& meetings) {",
+            "    sort(meetings.begin(), meetings.end(), [](const vector<int>& x, const vector<int>& y) {",
+            "        return x[0] < y[0];",
+            "    });",
+            "    int count = 0;",
+            "    int lastEnd = -1;",
+            "    for (auto& meeting : meetings) {",
+            "        if (meeting[0] > lastEnd) {",
+            "            count++;",
+            "            lastEnd = meeting[1];",
+            "        }",
+            "    }",
+            "    return count;",
+            "}"
+          ],
+          "fixed": [
+            "int maxMeetings(vector<vector<int>>& meetings) {",
+            "    sort(meetings.begin(), meetings.end(), [](const vector<int>& x, const vector<int>& y) {",
+            "        return x[1] < y[1];",
+            "    });",
+            "    int count = 0;",
+            "    int lastEnd = -1;",
+            "    for (auto& meeting : meetings) {",
+            "        if (meeting[0] >= lastEnd) {",
+            "            count++;",
+            "            lastEnd = meeting[1];",
+            "        }",
+            "    }",
+            "    return count;",
+            "}"
+          ]
+        },
+        "java": {
+          "broken": [
+            "class Solution {",
+            "    static int maxMeetings(int[][] meetings) {",
+            "        Arrays.sort(meetings, (x, y) -> x[0] - y[0]);",
+            "        int count = 0;",
+            "        int lastEnd = -1;",
+            "        for (int[] meeting : meetings) {",
+            "            if (meeting[0] > lastEnd) {",
+            "                count++;",
+            "                lastEnd = meeting[1];",
+            "            }",
+            "        }",
+            "        return count;",
+            "    }",
+            "}"
+          ],
+          "fixed": [
+            "class Solution {",
+            "    static int maxMeetings(int[][] meetings) {",
+            "        Arrays.sort(meetings, (x, y) -> x[1] - y[1]);",
+            "        int count = 0;",
+            "        int lastEnd = -1;",
+            "        for (int[] meeting : meetings) {",
+            "            if (meeting[0] >= lastEnd) {",
+            "                count++;",
+            "                lastEnd = meeting[1];",
+            "            }",
+            "        }",
+            "        return count;",
+            "    }",
+            "}"
+          ]
+        },
+        "python": {
+          "broken": [
+            "def max_meetings(meetings):",
+            "    meetings.sort(key=lambda m: m[0])",
+            "    count = 0",
+            "    last_end = -1",
+            "    for start, end in meetings:",
+            "        if start > last_end:",
+            "            count += 1",
+            "            last_end = end",
+            "    return count"
+          ],
+          "fixed": [
+            "def max_meetings(meetings):",
+            "    meetings.sort(key=lambda m: m[1])",
+            "    count = 0",
+            "    last_end = -1",
+            "    for start, end in meetings:",
+            "        if start >= last_end:",
+            "            count += 1",
+            "            last_end = end",
+            "    return count"
+          ]
+        }
+      }
+    }
+  ]
+}

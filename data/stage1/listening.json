@@ -1,0 +1,75 @@
+{
+  "dialogues": [
+    { "id": "l1", "title": "Choosing a project track", "setting": "A training lead helps two new joiners choose a track.",
+      "speakers": { "Ananya": { "role": "Training lead", "voice": "female" }, "Rohit": { "role": "New joiner", "voice": "male" }, "Farah": { "role": "New joiner", "voice": "female" } },
+      "lines": [
+        ["Ananya", "Good morning, both of you. I have to submit your project tracks today, so let's settle this. The options are cloud support, test automation and data engineering."],
+        ["Rohit", "I was leaning towards data engineering, but I heard the batch is already full."],
+        ["Ananya", "Nearly full. There were twenty-five seats, and three are left. The bigger issue is the start date. Data engineering begins on the ninth, and you're on the client demo until the twelfth."],
+        ["Rohit", "Could I join three days late?"],
+        ["Ananya", "No, the first week is assessed, so late joining isn't allowed for that track."],
+        ["Farah", "What about test automation? I used Selenium in my final-year project."],
+        ["Ananya", "Test automation starts on the sixteenth and runs for six weeks. Cloud support starts the same day, but it runs for eight weeks and includes night shifts in the last two."],
+        ["Farah", "Night shifts would be difficult for me, so I'd prefer test automation."],
+        ["Rohit", "I don't mind the shifts. And cloud support includes a certification, doesn't it?"],
+        ["Ananya", "It does. The company pays the exam fee, provided you score at least seventy per cent in the internal test."],
+        ["Rohit", "Then I'll take cloud support, and apply for data engineering in the next cycle."],
+        ["Ananya", "Good. So Farah goes to test automation and Rohit to cloud support. Please send me your updated résumés by four o'clock today."],
+        ["Farah", "Four o'clock? I thought it was five."],
+        ["Ananya", "It was, but the portal closes early today."]
+      ],
+      "questions": [
+        { "id": "l1q1", "skill": "Constraint", "prompt": "Why can't Rohit join data engineering in this cycle?", "options": ["All the seats have been taken.", "It starts while he is still on a client demo.", "He has not passed the internal test.", "He has no experience with Selenium."], "answer": 1, "evidenceLine": 2, "explanation": "Three seats are still open. The clash is the start on the ninth against a demo that runs until the twelfth. “Already full” is Rohit's guess, and Ananya corrects it." },
+        { "id": "l1q2", "skill": "Comparison", "prompt": "How does cloud support differ from test automation?", "options": ["It lasts two weeks longer.", "It starts a week later.", "It has fewer seats.", "It has no night shifts."], "answer": 0, "evidenceLine": 6, "explanation": "Both start on the sixteenth. Test automation runs for six weeks and cloud support for eight, with night shifts in the last two." },
+        { "id": "l1q3", "skill": "Figure", "prompt": "When will the company pay the certification fee?", "options": ["When the trainee completes eight weeks", "When the trainee passes the external exam", "When the trainee works night shifts", "When the trainee scores 70 per cent or more internally"], "answer": 3, "evidenceLine": 9, "explanation": "“Provided” introduces the condition: at least seventy per cent in the internal test." },
+        { "id": "l1q4", "skill": "Final decision", "prompt": "By what time must the résumés be sent?", "options": ["Three o'clock today", "Five o'clock today", "Four o'clock today", "Nine o'clock tomorrow"], "answer": 2, "evidenceLine": 11, "explanation": "Five o'clock was the old deadline. The portal closes early, so four o'clock is final." }
+      ] },
+    { "id": "l2", "title": "Scheduling a release", "setting": "A release manager, a development lead and a tester agree on a date.",
+      "speakers": { "Daniel": { "role": "Release manager", "voice": "male" }, "Priya": { "role": "Development lead", "voice": "female" }, "Imran": { "role": "Test engineer", "voice": "male" } },
+      "lines": [
+        ["Daniel", "Let's fix the date for version four point two. The original plan was Thursday evening. Priya, is the build ready?"],
+        ["Priya", "The build is ready, but the payment module had two failures last night. One is fixed. The other needs another day."],
+        ["Imran", "And once it's fixed, I need a full day for regression testing. I can't shorten that, because payments are involved."],
+        ["Daniel", "So a fix on Wednesday, testing on Thursday, and the release on Friday?"],
+        ["Priya", "I'd avoid Friday. If something breaks, the support team has only two people over the weekend."],
+        ["Imran", "I agree. The last Friday release cost us a whole Saturday."],
+        ["Daniel", "The client did ask for it this week, though. Could we release without the payment change?"],
+        ["Priya", "We could, but the payment change is the reason they want this version. Everything else is minor."],
+        ["Daniel", "Fair point. Then how about Monday? Traffic is lowest before seven in the morning."],
+        ["Priya", "Monday at six in the morning works for me. My team can be online from five thirty."],
+        ["Imran", "That works for me as well. I'll share the test report by Friday noon, so that you have time to read it."],
+        ["Daniel", "Good. I'll call the client today and explain the move from Thursday to Monday. Priya, please write the rollback plan."],
+        ["Priya", "I'll send it by Thursday evening."]
+      ],
+      "questions": [
+        { "id": "l2q1", "skill": "Final decision", "prompt": "When will the release take place?", "options": ["Thursday evening", "Friday at noon", "Monday at 5:30 a.m.", "Monday at 6 a.m."], "answer": 3, "evidenceLine": 9, "explanation": "Thursday was the original plan and Friday was rejected. Five thirty is when Priya's team comes online, not the release time." },
+        { "id": "l2q2", "skill": "Constraint", "prompt": "Why does Priya want to avoid a Friday release?", "options": ["The build will not be ready.", "The client is closed on Friday.", "Few support staff work at the weekend.", "Traffic is highest on Friday."], "answer": 2, "evidenceLine": 4, "explanation": "Only two support people work over the weekend, so a failure would be hard to handle." },
+        { "id": "l2q3", "skill": "Reason", "prompt": "Why is the idea of releasing without the payment change dropped?", "options": ["The payment change is what the client wants.", "The other changes are still untested.", "Removing it would take another day.", "The client has already paid for it."], "answer": 0, "evidenceLine": 7, "explanation": "Priya says it is the reason the client wants this version, and everything else is minor." },
+        { "id": "l2q4", "skill": "Action item", "prompt": "Who will do what next?", "options": ["Imran will call the client today.", "Priya will send the rollback plan by Thursday evening.", "Daniel will write the test report by Friday noon.", "Priya will send the test report by Thursday evening."], "answer": 1, "evidenceLine": 12, "explanation": "Daniel calls the client, Imran writes the test report for Friday noon, and Priya sends the rollback plan by Thursday evening." }
+      ] },
+    { "id": "l3", "title": "Handing over tasks", "setting": "An analyst hands over open work before going on leave.",
+      "speakers": { "Neha": { "role": "Analyst going on leave", "voice": "female" }, "Arjun": { "role": "Colleague covering", "voice": "male" } },
+      "lines": [
+        ["Neha", "Thanks for making time, Arjun. I'm on leave from Monday and back on the twenty-second, so I'd like to go through my three open tasks."],
+        ["Arjun", "Sure. I've got your sheet open. Shall we start with the invoice report?"],
+        ["Neha", "Yes, that's the urgent one. It's about eighty per cent done. The only thing missing is the tax figures from the finance team."],
+        ["Arjun", "When is it due?"],
+        ["Neha", "The client needs it on the tenth, but please send it to Mr Kulkarni on the eighth, because he reviews everything before it goes out."],
+        ["Arjun", "Understood. Internal review on the eighth, client on the tenth. And the second task?"],
+        ["Neha", "The access requests. There were fourteen, and nine are closed. The remaining five are waiting for manager approval, so just send a reminder on Wednesday."],
+        ["Arjun", "Can I approve them myself if nobody replies?"],
+        ["Neha", "No, please don't. If there's no reply by Friday, escalate to Sunita in security."],
+        ["Arjun", "Got it. What about the training video?"],
+        ["Neha", "That can wait until I'm back. I was going to ask you to record it, but the script is still changing."],
+        ["Arjun", "All right. Can I reach you if the finance team goes quiet?"],
+        ["Neha", "Send me a message, not an email. I'll check my phone once a day, in the evening."],
+        ["Arjun", "Perfect. I'll write this up and send you a summary today, so that you can correct anything I've missed."]
+      ],
+      "questions": [
+        { "id": "l3q1", "skill": "Figure", "prompt": "When should the invoice report reach Mr Kulkarni?", "options": ["On the 8th", "On the 10th", "On the 14th", "On the 22nd"], "answer": 0, "evidenceLine": 4, "explanation": "The eighth is for internal review and the tenth is for the client. The twenty-second is Neha's return." },
+        { "id": "l3q2", "skill": "Figure", "prompt": "How many access requests are still open?", "options": ["Three", "Nine", "Five", "Fourteen"], "answer": 2, "evidenceLine": 6, "explanation": "Fourteen in total, nine closed, five waiting. Three is the number of tasks being handed over." },
+        { "id": "l3q3", "skill": "Constraint", "prompt": "What should Arjun do if the approvals have not arrived by Friday?", "options": ["Approve them himself", "Escalate to Sunita", "Send another reminder", "Message Neha in the evening"], "answer": 1, "evidenceLine": 8, "explanation": "Neha rules out self-approval and names Sunita in security. The reminder is for Wednesday, before that point." },
+        { "id": "l3q4", "skill": "Final decision", "prompt": "What was decided about the training video?", "options": ["Arjun will record it this week.", "Mr Kulkarni will review it.", "It has been cancelled.", "It will wait until Neha returns."], "answer": 3, "evidenceLine": 10, "explanation": "Neha had planned to ask Arjun to record it, but the script is still changing, so it waits." }
+      ] }
+  ]
+}

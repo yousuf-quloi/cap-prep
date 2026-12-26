@@ -1,0 +1,40 @@
+{
+  "patterns": { "bounds": "Loop and index boundaries", "operator": "Operator confusion", "recursion": "Recursion", "state": "State and initialisation", "edge": "Edge cases", "logic": "Algorithm logic", "syntax": "Syntax" },
+  "steps": [
+    { "title": "Review", "time": "3 to 4 min", "points": ["Read the specification before the code.", "Say what the function should return for the failing test.", "Run the samples and read the exact result."] },
+    { "title": "Identify", "time": "5 to 7 min", "points": ["Trace the smallest failing input by hand.", "Stop at the first wrong value. The bug is on that line or just before it.", "Look for a second bug before you edit."] },
+    { "title": "Minimal fix", "time": "3 to 4 min", "points": ["Change only the faulty expression.", "Keep names, structure and working lines.", "If you want to rewrite, go back to step 2."] },
+    { "title": "Validate", "time": "3 to 5 min", "points": ["Run every sample again, not only the one that failed.", "Try empty, one item, all equal, all negative and the largest size.", "Read your diff before you submit."] }
+  ],
+  "traps": [
+    { "title": "Off-by-one boundaries", "pattern": "bounds", "items": [
+      { "name": "< or <=", "bad": "for (i = 0; i <= n; i++) use(a[i]);", "good": "for (i = 0; i < n; i++) use(a[i]);", "note": "The last index is n - 1." },
+      { "name": "n or n - 1", "bad": "right = s.length();", "good": "right = s.length() - 1;", "note": "Use n - 1 when the variable is an index and n when it is an end point." },
+      { "name": "Python range", "bad": "range(1, n)    # stops at n - 1", "good": "range(1, n + 1)", "note": "The end of a range is not included." },
+      { "name": "C++ size() - 1", "bad": "for (int i = 0; i < v.size() - 1; i++)", "good": "for (int i = 0; i + 1 < (int)v.size(); i++)", "note": "size() is unsigned, so 0 - 1 becomes a huge number." } ] },
+    { "title": "Operator confusion", "pattern": "operator", "items": [
+      { "name": "= or ==", "bad": "if (x = 0)", "good": "if (x == 0)", "note": "C++ compiles this and changes x. Java rejects it for numbers, and Python rejects it always." },
+      { "name": "& or &&", "bad": "if (i < n & a[i] > 0)", "good": "if (i < n && a[i] > 0)", "note": "& always evaluates both sides, so a[i] is read even when i is too large." },
+      { "name": "Integer division", "bad": "double avg = sum / n;", "good": "double avg = (double) sum / n;", "note": "In Python, / gives a float and // rounds down. -7 // 2 is -4 in Python, but -7 / 2 is -3 in C++ and Java." },
+      { "name": "Precedence", "bad": "if (x & 1 == 0)", "good": "if ((x & 1) == 0)", "note": "== binds tighter than & in C++ and Java. In Python, & binds tighter." },
+      { "name": "Comparing strings in Java", "bad": "if (a == b)", "good": "if (a.equals(b))", "note": "== compares references. In C++ and Python, == compares the text." } ] },
+    { "title": "Recursion", "pattern": "recursion", "items": [
+      { "name": "Missing base case", "bad": "if (n == 1) return 1;", "good": "if (n <= 1) return 1;", "note": "n = 0 passes the first version and never stops." },
+      { "name": "Argument does not change", "bad": "return n * fact(n);", "good": "return n * fact(n - 1);", "note": "Each call must move towards the base case." },
+      { "name": "Result is not used", "bad": "search(node.left);", "good": "return search(node.left);", "note": "The answer is found and then dropped." } ] },
+    { "title": "State and initialisation", "pattern": "state", "items": [
+      { "name": "Product starts at 0", "bad": "int product = 0;", "good": "int product = 1;", "note": "Use 0 for sums and 1 for products." },
+      { "name": "Maximum starts at 0", "bad": "int best = 0;", "good": "int best = a[0];", "note": "0 beats every negative value. INT_MIN, Integer.MIN_VALUE or float('-inf') also work." },
+      { "name": "Reset in the wrong scope", "bad": "int rowSum = 0;\nfor each row:\n    for each cell: rowSum += cell", "good": "for each row:\n    int rowSum = 0;\n    for each cell: rowSum += cell", "note": "Reset inside the outer loop if the value belongs to one row." } ] },
+    { "title": "Edge cases", "pattern": "edge", "items": [
+      { "name": "Empty input", "bad": "int best = a[0];", "good": "if (n == 0) return 0;\nint best = a[0];", "note": "Check what the specification wants for empty input." },
+      { "name": "Overflow", "bad": "mid = (low + high) / 2;", "good": "mid = low + (high - low) / 2;", "note": "int ends at 2,147,483,647 in C++ and Java. Python integers do not overflow." },
+      { "name": "Null or bounds check too late", "bad": "while (node.next != null && node != null)", "good": "while (node != null && node.next != null)", "note": "Put the safety check first." },
+      { "name": "Negative remainder", "bad": "if (x % 2 == 1)   // odd?", "good": "if (x % 2 != 0)", "note": "-3 % 2 is -1 in C++ and Java, and 1 in Python." } ] },
+    { "title": "Algorithm logic", "pattern": "logic", "items": [
+      { "name": "Binary search does not move", "bad": "low = mid;", "good": "low = mid + 1;", "note": "With two elements left, mid equals low and the loop never ends." },
+      { "name": "Wrong swap test", "bad": "if (a[j] < a[j + 1]) swap", "good": "if (a[j] > a[j + 1]) swap", "note": "For ascending order, swap when the left value is larger." },
+      { "name": "Shallow copy", "bad": "grid = [[0] * n] * m", "good": "grid = [[0] * n for _ in range(m)]", "note": "The first version repeats one row m times. In Java, b = a also shares one array." },
+      { "name": "Pointer lost", "bad": "curr.next = prev;\nnext = curr.next;", "good": "next = curr.next;\ncurr.next = prev;", "note": "Save a link before you overwrite it." } ] }
+  ]
+}

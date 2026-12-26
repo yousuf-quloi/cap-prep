@@ -1,0 +1,54 @@
+{
+  "topics": [
+    { "id": "grammar", "title": "Grammar and sentence correction", "practice": "grammar", "lead": "Find the subject, then the verb, then whatever the sentence is comparing or listing. Most errors sit in one of those three places.",
+      "cards": [
+        { "title": "Subject–verb agreement", "points": ["Ignore everything between the subject and the verb.", "“Along with” and “as well as” do not make a subject plural.", "Neither … nor: match the nearer subject."], "wrong": "The list of items are ready.", "right": "The list of items is ready." },
+        { "title": "Dangling and misplaced modifiers", "points": ["Ask who is doing the action before the comma. That noun must come next.", "Place “only” just before the word it limits."], "wrong": "Walking to work, the rain began.", "right": "Walking to work, I got caught in the rain." },
+        { "title": "Pronoun clarity", "points": ["One pronoun, one possible noun.", "“This” and “which” need a noun, not a vague idea."], "wrong": "Ravi told Amit that he was late.", "right": "Ravi told Amit, “You are late.”" },
+        { "title": "Parallel structure", "points": ["List items share one form: all -ing, all “to”, or all nouns.", "Check both halves of “not only … but also”."], "wrong": "She likes coding, testing and to write.", "right": "She likes coding, testing and writing." },
+        { "title": "Countable and uncountable", "points": ["Fewer, many, number: things you can count.", "Less, much, amount: things you cannot.", "No plural: information, advice, equipment, feedback, software."], "wrong": "less errors, many feedbacks", "right": "fewer errors, a lot of feedback" },
+        { "title": "Tense consistency", "points": ["Earlier of two past events: had + past participle.", "Began in the past and continues: has been + -ing.", "No “would have” in an if-clause."], "wrong": "I am here since Monday.", "right": "I have been here since Monday." },
+        { "title": "Prepositions to memorise", "points": ["comply with, adhere to, consist of", "responsible for, capable of, interested in", "discuss, emphasise and request take no preposition before an object"], "wrong": "discuss about the plan", "right": "discuss the plan" },
+        { "title": "Comparisons", "points": ["Compare like with like.", "Never double up: “more better”.", "Two things: better. Three or more: best."], "wrong": "Pune's traffic is lighter than Mumbai.", "right": "Pune's traffic is lighter than Mumbai's." }
+      ] },
+    { "id": "reading", "title": "Reading comprehension", "practice": "reading", "lead": "The right answer is the one the passage supports, even if you know something that points elsewhere.",
+      "cards": [
+        { "title": "Main idea", "points": ["Read the first and last paragraphs with extra care.", "It must cover the whole passage, not one paragraph.", "Reject options that are true but too narrow."] },
+        { "title": "Author's tone", "points": ["Look at judging words: premature, modest, remarkable, merely.", "Policy passages are usually measured, cautious or analytical.", "Extreme choices (furious, mocking) need extreme wording in the text."] },
+        { "title": "Inference", "points": ["An inference is one small step from a sentence you can point to.", "If you need outside knowledge, it is wrong.", "“Coincided with” does not mean “caused by”."] },
+        { "title": "Trap answers", "points": ["Absolute words: always, never, only, proves.", "Right words from the passage in the wrong relationship.", "A real figure attached to the wrong thing."] }
+      ] },
+    { "id": "listening", "title": "Listening comprehension", "practice": "listening", "lead": "People change their minds in these conversations. Write down the last version, not the first.",
+      "cards": [
+        { "title": "What to write down", "points": ["Initials of each speaker, with their job.", "Every number, with what it refers to: “10 = client”.", "Who does what, by when."] },
+        { "title": "Constraints", "points": ["Listen for: provided, unless, only if, until, can't.", "The reason a plan is rejected is often a question."] },
+        { "title": "Comparisons", "points": ["Two columns, one per option.", "Note what is the same as well as what differs."] },
+        { "title": "Final decisions", "points": ["Listen for: so, then, let's go with, that works.", "Cross out rejected dates as you hear them.", "The rejected date is almost always an answer option."] }
+      ] },
+    { "id": "speaking", "title": "Speaking", "practice": "speaking", "lead": "Aim for 45 to 90 seconds. A clear answer with one real example beats a long answer with none.",
+      "cards": [
+        { "title": "The four parts", "points": ["Direct answer: one sentence, about 10 seconds.", "Two or three points: about 35 seconds.", "Concrete example: about 25 seconds.", "Wrap-up: one sentence, about 10 seconds."] },
+        { "title": "Fluency and pacing", "points": ["About 120 to 150 words a minute.", "Pause at the end of a sentence, not in the middle.", "Replace “um” with a short silence."] },
+        { "title": "Pronunciation", "points": ["Finish your word endings: asked, tasks, months.", "Stress the key word in each sentence.", "Clear matters more than any particular accent."] },
+        { "title": "Proctored set-up", "points": ["Quiet room, light on your face, tested microphone.", "Look at the camera, not at notes.", "If you slip, correct it once and go on."] },
+        { "title": "Useful openers", "points": ["“In my view, …”", "“There are two reasons for this.”", "“For example, in my final-year project …”", "“So, overall, …”"] }
+      ] },
+    { "id": "email", "title": "Business email", "practice": "email", "lead": "The reader should know what you want after the subject line and the first sentence.",
+      "cards": [
+        { "title": "Subject line", "points": ["Topic, then the action or date.", "Four to nine words is usually enough."], "wrong": "Hi / Urgent / Update", "right": "Payment Feature Blocked: Decision Needed by Thursday" },
+        { "title": "Order of the body", "points": ["Greeting", "Purpose in the first sentence", "Status in bullets", "Request or next step with a date", "Sign-off and name"] },
+        { "title": "Status, deadline, owner", "points": ["Every bullet answers: what, how far, by when, who.", "Write the day and date: “Thursday, 11 March”."] },
+        { "title": "Tone", "points": ["“Could you please …” in place of “You must …”.", "Apologise once, then give the fix.", "No slang, all capitals or repeated exclamation marks."] },
+        { "title": "Length", "points": ["Aim for 120 to 180 words.", "If it runs long, cut background before you cut dates."] }
+      ] },
+    { "id": "situational", "title": "Workplace situations", "practice": "situational", "lead": "The strongest option usually does three things: it acts now, tells the people affected, and offers a next step.",
+      "cards": [
+        { "title": "Missed deadline", "points": ["Speak up as soon as you know.", "Give a new time you can keep.", "Offer what is already finished."] },
+        { "title": "Team conflict", "points": ["Talk privately first.", "Ask before you assume.", "Return to shared goals or written criteria."] },
+        { "title": "Your own mistake", "points": ["Say it before someone finds it.", "Fix, inform, then prevent.", "Do not name others to soften it."] },
+        { "title": "Prioritisation", "points": ["Impact first, then urgency, then order of arrival.", "Tell the person whose work is waiting."] },
+        { "title": "Client communication", "points": ["Do not promise what you have not checked.", "Give a time for your answer.", "Carry the question yourself."] },
+        { "title": "Common weak options", "points": ["Silence, or waiting to be asked.", "Escalating before you have talked.", "Blaming a person or a tool.", "Doing everything alone."] }
+      ] }
+  ]
+}

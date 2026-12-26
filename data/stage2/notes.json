@@ -1,0 +1,78 @@
+{
+  "tabs": [
+    { "id": "ai-notes", "title": "AI Literacy", "lead": "About half of the technical module. Questions describe a workplace situation and ask for the safest useful action, so learn what each idea is for.",
+      "groups": [
+        { "id": "foundations", "title": "Generative AI and LLM foundations", "drill": "ai", "cards": [
+          { "title": "Tokens and context window", "points": ["A token is a word, part of a word or a symbol. In English, 100 tokens are roughly 75 words.", "The window holds instructions, history, documents and usually the reply.", "When it is full, trim or summarise. Changing the temperature will not help."] },
+          { "title": "Temperature and top-p", "points": ["Low temperature: steady output for extraction, code and classification.", "Higher temperature: variety for ideas and drafts.", "Top-p keeps the smallest set of likely tokens that adds up to p.", "Low randomness does not mean correct."] },
+          { "title": "Embeddings", "points": ["Text becomes a vector that represents its meaning.", "Similar meaning gives nearby vectors, often compared with cosine similarity.", "Used for semantic search, clustering and RAG."] },
+          { "title": "Pre-training and fine-tuning", "points": ["Pre-training: general language ability from huge data, at very high cost.", "Fine-tuning: adapts an existing model with a smaller set of examples.", "Order to try: better prompt, then RAG for facts, then fine-tuning for behaviour."] },
+          { "title": "Hallucinations", "points": ["Fluent and confident, but false or unsupported.", "More likely with exact citations, figures, recent events and rare topics.", "Asking “are you sure?” is not a check. An authoritative source is."] },
+          { "title": "Latency and accuracy", "points": ["Larger models are often more capable, but slower and costlier.", "Live chat needs speed. Overnight review can wait for quality.", "Choose per task, and measure on your own examples."] }
+        ] },
+        { "id": "prompting", "title": "Prompt engineering", "drill": "ai", "cards": [
+          { "title": "The five-part prompt", "points": ["Role: who the model acts as.", "Context: the background and the input.", "Task: one clear verb.", "Constraints: limits, sources and what to avoid.", "Output format: table, JSON or bullets, with a length."], "code": "You are a support analyst.\nBelow is a call transcript.\nList the issue, steps tried and next action.\nUse only the transcript.\nReturn 3 bullets, max 20 words each." },
+          { "title": "Which technique?", "points": ["Zero-shot: a common task with clear instructions.", "Few-shot: private labels, a fixed style or a tricky boundary.", "Chain-of-thought: problems with several dependent steps.", "Prompt chain: several different jobs, with a check after each."] },
+          { "title": "Improving a weak prompt", "points": ["Replace “short” with a number.", "Say what to do, not only what to avoid.", "Change one thing at a time and test on the same inputs."] },
+          { "title": "Prompt injection", "points": ["Direct: the user types text that tries to override the rules.", "Indirect: the instruction hides in a web page, email or file.", "Defences: treat content as data, give few permissions, check output, ask a person before risky actions.", "A warning line in the prompt is not enough."] }
+        ] },
+        { "id": "rag", "title": "RAG and agentic AI", "drill": "ai", "cards": [
+          { "title": "RAG pipeline", "points": ["Prepare: chunk, embed, index.", "Answer: embed the question, retrieve, generate from the results.", "Cite the passages used.", "If the sources do not cover it, say so."] },
+          { "title": "Chunking", "points": ["Too large: the match is vague and extra text gets in.", "Too small: the meaning is cut in half.", "Split at headings and overlap a little."] },
+          { "title": "Fixing a poor RAG answer", "points": ["Wrong passages retrieved: fix chunks, search or filters.", "Right passages, wrong answer: fix the prompt or the model.", "Look at the retrieved text first."] },
+          { "title": "Tools and agents", "points": ["The model requests a tool call. Your application runs it.", "An agent repeats: plan, act, observe.", "Set limits on steps, cost and permissions."] },
+          { "title": "Human in the loop", "points": ["Ask for approval before costly or irreversible actions.", "Payments, deletions, external messages and access changes.", "Use thresholds so that routine work stays fast."] }
+        ] },
+        { "id": "responsible", "title": "Responsible AI", "drill": "ai", "cards": [
+          { "title": "Validating output", "points": ["Check against the primary source, not against another AI.", "Confirm the date, unit and scope of every figure.", "Test and review generated code as you would a colleague's."] },
+          { "title": "Bias and fairness", "points": ["Removing a sensitive field is not enough. Other fields can act as proxies.", "Overall accuracy can hide a gap between groups.", "Compare groups, find the cause, fix and test again."] },
+          { "title": "Personal and sensitive data", "points": ["Use approved tools only.", "Remove or mask names, numbers and account details.", "Send only what the task needs."] },
+          { "title": "Intellectual property", "points": ["Generated code or text can resemble licensed work.", "Copyleft licences can apply to your own product.", "Check client agreements before sharing their code."] },
+          { "title": "Safe use at work", "points": ["A person stays accountable for the result.", "Say when AI was used, if policy asks for it.", "Give affected people a reason and a way to appeal."] }
+        ] }
+      ] },
+    { "id": "cs-notes", "title": "Core CS & Pseudocode", "lead": "The other half. Trace on paper before you look at the options, because the wrong options are the results of common slips.",
+      "groups": [
+        { "id": "tracing", "title": "Pseudocode tracing", "drill": "pseudocode", "cards": [
+          { "title": "How to trace", "points": ["One column per variable, one row per pass.", "Write the new value only when it changes.", "Check whether the loop includes its end value.", "Check whether arrays start at 0 or 1."] },
+          { "title": "Nested loops", "points": ["The inner loop finishes fully for each outer value.", "“for j = i to n” gives n(n + 1) / 2 pairs.", "Watch for a counter that is reset inside the outer loop."] },
+          { "title": "Recursion and the call stack", "points": ["Write the base case first, then work upwards.", "Each call has its own copy of its local variables.", "Code after the recursive call runs in reverse order."], "code": "show(3) calls show(2) calls show(1)\nprint before the call: 3 2 1\nprint after the call:  1 2 3" },
+          { "title": "Bitwise operators", "points": ["& both bits 1. | at least one. ^ exactly one.", "~x = −(x + 1).", "<< 1 doubles. >> 1 halves and rounds down.", "In many languages == binds tighter than &. Look for brackets."], "code": "  1100  (12)\n& 1010  (10)\n= 1000  (8)" },
+          { "title": "Short-circuit logic", "points": ["AND stops at the first false.", "OR stops at the first true.", "Skipped calls change nothing. Look for functions that update a counter."] },
+          { "title": "Pointers and indexes", "points": ["In i = arr[i], use the old i to read, then replace it.", "p = q makes both names point to one place.", "For a swap, list both values before you start."] }
+        ] },
+        { "id": "dsa", "title": "DSA and complexity", "drill": "dsa", "cards": [
+          { "title": "Choosing a structure", "points": ["Array: O(1) access by index, O(n) insert in the middle.", "Linked list: O(1) insert at a known node, O(n) search.", "Hash table: O(1) lookup on average, no order.", "Stack: last in, first out. Queue: first in, first out."] },
+          { "title": "Strings", "points": ["Where strings are immutable, adding in a loop can cost O(n²).", "Frequency counts solve most anagram questions.", "Two pointers check a palindrome in O(n)."] },
+          { "title": "Hashing", "points": ["Slot = key mod table size.", "Chaining keeps a list in each slot.", "Linear probing tries the next slot until one is free."] },
+          { "title": "Trees", "points": ["Preorder: node, left, right.", "Inorder: left, node, right. Sorted order for a BST.", "Postorder: left, right, node.", "Balanced height is about log₂ n."] },
+          { "title": "Sorting", "points": ["Bubble, selection, insertion: O(n²) on average.", "Merge: O(n log n) always, extra space, stable.", "Quick: O(n log n) on average, O(n²) at worst.", "Heap: O(n log n), in place, not stable.", "Nearly sorted data: insertion sort."] },
+          { "title": "Reading Big-O", "points": ["Loops one after another: add. Nested loops: multiply.", "Doubling or halving: log n.", "Keep the largest term and drop constants.", "Recursion uses stack space equal to its depth."] }
+        ] },
+        { "id": "oop", "title": "OOP", "drill": "oop", "cards": [
+          { "title": "Four ideas", "points": ["Encapsulation: private data, controlled methods.", "Abstraction: show what it does, hide how.", "Inheritance: a subclass reuses and extends a class.", "Polymorphism: one call, different behaviour."] },
+          { "title": "Overloading and overriding", "points": ["Overloading: same name, different parameters, chosen at compile time.", "Overriding: same signature in a subclass, chosen at run time.", "The object's real type decides, not the variable's type."] },
+          { "title": "Is a, or has a?", "points": ["A car is a vehicle: inheritance.", "A car has an engine: composition.", "Prefer composition when unsure."] }
+        ] },
+        { "id": "dbms", "title": "DBMS and SQL", "drill": "dbms", "cards": [
+          { "title": "ACID", "points": ["Atomicity: all or nothing.", "Consistency: rules hold before and after.", "Isolation: parallel transactions do not disturb each other.", "Durability: committed work survives a crash."] },
+          { "title": "Keys", "points": ["Candidate key: a minimal unique identifier.", "Primary key: the chosen candidate. Never NULL.", "Foreign key: points to a key in another table."] },
+          { "title": "Normal forms", "points": ["1NF: single values, no repeating groups.", "2NF: no dependency on part of a composite key.", "3NF: no non-key column depends on another non-key column.", "BCNF: every determinant is a candidate key."] },
+          { "title": "Joins", "points": ["INNER: only rows that match.", "LEFT: every left row, with NULLs where there is no match.", "One left row with three matches gives three rows."] },
+          { "title": "Grouping", "points": ["Runs: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.", "Row condition: WHERE. Group condition: HAVING."], "code": "SELECT dept, COUNT(*)\nFROM emp\nWHERE status = 'A'\nGROUP BY dept\nHAVING COUNT(*) > 5;" },
+          { "title": "Indexes", "points": ["Faster reads, slower writes, extra space.", "An index on (a, b) helps a filter on a, or on a and b. It seldom helps b alone.", "A function around the column usually stops the index from being used."] }
+        ] },
+        { "id": "systems", "title": "OS, networks, cloud and Git", "drill": "systems", "cards": [
+          { "title": "Processes and threads", "points": ["Processes have separate memory. Threads of one process share it.", "Threads are lighter, but shared data needs locks."] },
+          { "title": "Deadlock", "points": ["Needs all four: mutual exclusion, hold and wait, no pre-emption, circular wait.", "Break one to prevent it. A fixed lock order breaks circular wait."] },
+          { "title": "CPU scheduling", "points": ["FCFS: simple, but short jobs wait behind long ones.", "SJF: lowest average waiting time when all jobs arrive together.", "Round robin: fair. A very small quantum wastes time switching.", "Priority: can starve low-priority jobs. Ageing fixes that."] },
+          { "title": "Paging", "points": ["Pages map to frames through a page table.", "Page fault: the page is not in memory.", "Thrashing: more time swapping than working.", "Paging removes external fragmentation."] },
+          { "title": "Network layers", "points": ["OSI: physical, data link, network, transport, session, presentation, application.", "IP routes packets. TCP and UDP connect applications.", "TCP: ordered and reliable. UDP: light, no guarantee."] },
+          { "title": "HTTP and REST", "points": ["GET reads. POST creates. PUT replaces. PATCH changes part. DELETE removes.", "GET, PUT and DELETE are idempotent. POST is not.", "200 OK, 201 created, 301 moved, 400 bad request, 401 who are you, 403 not allowed, 404 not found, 500 server error.", "REST is stateless: each request carries what it needs."] },
+          { "title": "Client-server and cloud", "points": ["The client asks and the server answers. Never trust checks made only in the client.", "IaaS: you manage the operating system and above.", "PaaS: you bring the code and data.", "SaaS: you use the finished product."] },
+          { "title": "Git", "points": ["Branch, commit, push, pull request, review, merge.", "fetch downloads. pull downloads and integrates.", "Shared branch: revert. Private branch: reset or rebase is fine."] },
+          { "title": "Security basics", "points": ["SQL injection: use parameterised queries.", "XSS: escape output.", "Store passwords as salted hashes, not encrypted text.", "Give the least access that works, and add a second factor."] }
+        ] }
+      ] }
+  ]
+}

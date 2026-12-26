@@ -1,0 +1,40 @@
+{
+  "decks": [
+    { "id": "bitwise", "title": "Bitwise" }, { "id": "sql", "title": "SQL order" }, { "id": "llm", "title": "LLM concepts" }, { "id": "bigo", "title": "Big-O" }
+  ],
+  "cards": [
+    { "id": "f01", "deck": "bitwise", "front": "x & 1", "back": "The lowest bit of x: 1 if x is odd, 0 if x is even." },
+    { "id": "f02", "deck": "bitwise", "front": "x ^ x and x ^ 0", "back": "x ^ x = 0 and x ^ 0 = x. So XOR of a whole list cancels every pair." },
+    { "id": "f03", "deck": "bitwise", "front": "~x in two's complement", "back": "−(x + 1). For example, ~6 = −7." },
+    { "id": "f04", "deck": "bitwise", "front": "x << k", "back": "x × 2 to the power k, if no bits overflow. 5 << 2 = 20." },
+    { "id": "f05", "deck": "bitwise", "front": "x >> k, for x ≥ 0", "back": "x divided by 2 to the power k, rounded down. 19 >> 1 = 9." },
+    { "id": "f06", "deck": "bitwise", "front": "x & (x − 1)", "back": "Clears the lowest set bit. If x > 0 and the result is 0, x is a power of 2." },
+    { "id": "f07", "deck": "bitwise", "front": "Set, clear and flip bit k", "back": "Set: x | (1 << k). Clear: x & ~(1 << k). Flip: x ^ (1 << k)." },
+    { "id": "f08", "deck": "bitwise", "front": "12 & 10, 12 | 10, 12 ^ 10", "back": "1100 and 1010 give 8, 14 and 6. Also: OR = AND + XOR." },
+
+    { "id": "f09", "deck": "sql", "front": "Logical order in which a SELECT runs", "back": "FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT." },
+    { "id": "f10", "deck": "sql", "front": "WHERE or HAVING?", "back": "WHERE filters rows before grouping. HAVING filters groups after it, so it can use COUNT or SUM." },
+    { "id": "f11", "deck": "sql", "front": "Why can't WHERE use a column alias from SELECT?", "back": "WHERE runs before SELECT, so the alias does not exist yet. ORDER BY runs later and can use it." },
+    { "id": "f12", "deck": "sql", "front": "LEFT JOIN with a filter on the right table in WHERE", "back": "Rows with NULLs fail the filter, so it acts like an INNER JOIN. Put the condition in ON to keep them." },
+    { "id": "f13", "deck": "sql", "front": "COUNT(*) or COUNT(col)?", "back": "COUNT(*) counts rows. COUNT(col) skips rows where col is NULL." },
+    { "id": "f14", "deck": "sql", "front": "Which columns may appear in SELECT with GROUP BY?", "back": "Grouped columns and aggregates. Standard SQL also allows columns that depend on the grouped key." },
+
+    { "id": "f15", "deck": "llm", "front": "Token", "back": "The unit a model reads and writes: a word, part of a word or a symbol. Limits and prices are counted in tokens." },
+    { "id": "f16", "deck": "llm", "front": "Context window", "back": "The most tokens a model can handle in one request. It holds instructions, history, documents and usually the reply." },
+    { "id": "f17", "deck": "llm", "front": "Temperature", "back": "Controls randomness. Near 0: steady, for extraction and code. Higher: varied, for brainstorming." },
+    { "id": "f18", "deck": "llm", "front": "Top-p", "back": "Samples only from the smallest set of tokens whose probabilities add up to p." },
+    { "id": "f19", "deck": "llm", "front": "Embedding", "back": "A vector that represents meaning. Similar texts have vectors that are close together." },
+    { "id": "f20", "deck": "llm", "front": "RAG or fine-tuning?", "back": "RAG for facts that change or need a source. Fine-tuning for steady style, format or behaviour." },
+    { "id": "f21", "deck": "llm", "front": "Zero-shot, few-shot, chain-of-thought", "back": "Instruction only. Instruction plus examples. Instruction to work through steps." },
+    { "id": "f22", "deck": "llm", "front": "Hallucination", "back": "Fluent output that is false or has no support. Reduce it with sources, and always verify important claims." },
+
+    { "id": "f23", "deck": "bigo", "front": "Common growth rates, slowest first", "back": "O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!)." },
+    { "id": "f24", "deck": "bigo", "front": "Binary search", "back": "O(log n) time. The data must be sorted and allow access by index." },
+    { "id": "f25", "deck": "bigo", "front": "Hash table lookup", "back": "O(1) on average, O(n) in the worst case, when many keys collide." },
+    { "id": "f26", "deck": "bigo", "front": "Merge sort", "back": "O(n log n) in every case. O(n) extra space for arrays. Stable." },
+    { "id": "f27", "deck": "bigo", "front": "Quicksort", "back": "O(n log n) on average, O(n²) with poor pivots. Usually not stable." },
+    { "id": "f28", "deck": "bigo", "front": "Search in a binary search tree", "back": "O(log n) when balanced, O(n) when it has become a chain." },
+    { "id": "f29", "deck": "bigo", "front": "Inner loop with j = j * 2, inside a loop of n", "back": "O(n log n). A counter that doubles or halves takes log n steps." },
+    { "id": "f30", "deck": "bigo", "front": "Insert at the head: array or linked list?", "back": "Array: O(n), because items shift. Linked list: O(1), because one pointer changes." }
+  ]
+}

@@ -1,0 +1,2118 @@
+{
+  "prompts": [
+    {
+      "id": "a1",
+      "title": "Two gift cards, one total",
+      "topic": "Hashing and pair sums",
+      "entry": "findPair",
+      "signature": "findPair(int[] prices, int target)",
+      "statement": "A shop wants two different items whose prices add up exactly to a gift-card value. Return the positions of the two items, or an empty list if there is no such pair. If there are several pairs, any of them is accepted.",
+      "constraints": [
+        "2 ≤ number of items ≤ 100,000",
+        "-10,000 ≤ price ≤ 1,000,000 (a discount is a negative price)",
+        "The list is not sorted"
+      ],
+      "examples": [
+        {
+          "input": "prices = [40, 15, 25, 60], target = 40",
+          "output": "[1, 2]"
+        },
+        {
+          "input": "prices = [20, 20], target = 40",
+          "output": "[0, 1]"
+        }
+      ],
+      "approach": ["hash map","hashmap","hash table","dictionary","unordered_map","two pointers","two-pointer"],
+      "insight": "For each price, look up target - price among the earlier prices. One pass with a hash map takes O(n) time and O(n) space. Checking every pair takes O(n²).",
+      "edges": [
+        {
+          "label": "no valid pair",
+          "any": ["no pair","no such pair","no valid pair","no solution","no answer","not found","does not exist"]
+        },
+        {
+          "label": "equal prices",
+          "any": ["duplicate","same price","equal price","same value","equal values","repeated"]
+        },
+        {
+          "label": "using one item twice",
+          "any": ["same item","same element","same index","item twice","element twice","itself","two different","distinct ind","different ind","different positions"]
+        },
+        {
+          "label": "negative prices",
+          "any": ["negative"]
+        },
+        {
+          "label": "very short lists",
+          "any": ["empty","two items","two elements","length 2","fewer than","single"]
+        }
+      ],
+      "weak": "Write a program for two sum. It should be fast.",
+      "strong": "You are a careful Java developer.\n\nProblem: given an unsorted array of prices and a target, return the indices of two different items whose prices add up to the target. Return an empty array if there is no pair.\n\nConstraints: up to 100,000 items, values can be negative. Target O(n) time and O(n) space.\n\nApproach: use one pass with a hash map from price to index. Look up target - price before you store the current price, so that an item is never paired with itself.\n\nEdge cases: no valid pair, duplicate prices such as [20, 20] with target 40, negative values, only two items.\n\nSignature: int[] findPair(int[] prices, int target)\n\nFirst explain the approach in three lines and dry run it on [40, 15, 25, 60] with target 40. Then give one code block with short comments."
+    },
+    {
+      "id": "a2",
+      "title": "The widest water tank",
+      "topic": "Two pointers",
+      "entry": "maxWater",
+      "signature": "max_water(heights)",
+      "statement": "Vertical walls stand at equal distances along a line. Choose two walls so that the tank between them holds the most water. The amount is the distance between the walls multiplied by the height of the shorter one. The other walls do not matter.",
+      "constraints": [
+        "0 ≤ number of walls ≤ 100,000",
+        "0 ≤ height ≤ 10,000"
+      ],
+      "examples": [
+        {
+          "input": "heights = [1, 8, 6, 2, 5, 4, 8, 3, 7]",
+          "output": "49"
+        },
+        {
+          "input": "heights = [4, 4]",
+          "output": "4"
+        }
+      ],
+      "approach": ["two pointers","two-pointer","two pointer"],
+      "insight": "Start with the two outer walls. The shorter wall limits the tank, so only moving that one can help. Each step removes one wall, which gives O(n) time and O(1) space.",
+      "edges": [
+        {
+          "label": "fewer than two walls",
+          "any": ["fewer than two","less than two","fewer than 2","less than 2","empty","one wall","single","only one"]
+        },
+        {
+          "label": "equal heights",
+          "any": ["equal height","same height","equal walls","heights are equal","ties","tie "]
+        },
+        {
+          "label": "walls of height 0",
+          "any": ["height 0","zero height","zeros","zero-height","height of 0","heights of 0","height zero"]
+        },
+        {
+          "label": "rising or falling heights",
+          "any": ["increasing","decreasing","ascending","descending","sorted"]
+        },
+        {
+          "label": "tall walls close together",
+          "any": ["close together","next to each other","adjacent"]
+        }
+      ],
+      "weak": "Find the container with the most water in python. Give the best solution.",
+      "strong": "You are a senior Python developer helping me prepare for a coding round.\n\nProblem: given a list of wall heights at equal distances, return the largest value of (j - i) * min(heights[i], heights[j]) for any two walls i and j.\n\nConstraints: up to 100,000 walls. Checking every pair is too slow, so aim for O(n) time and O(1) space.\n\nApproach: use two pointers, one at each end. Always move the pointer at the shorter wall.\n\nEdge cases: fewer than two walls returns 0, equal heights, walls of height 0, and strictly decreasing heights.\n\nSignature: def max_water(heights)\n\nBefore you write the code, explain in two sentences why moving the taller wall can never help. Then give the function in one code block and a dry run on [4, 4]."
+    },
+    {
+      "id": "a3",
+      "title": "A cache that forgets",
+      "topic": "Linked lists and queues",
+      "entry": "LRUCache",
+      "signature": "LRUCache(capacity), get(key), put(key, value)",
+      "statement": "Design a cache with a fixed capacity. get(key) returns the value, or -1 if the key is missing. put(key, value) adds or updates a value. When the cache is full, adding a new key removes the key that has gone unused for longest. Both get and put count as use.",
+      "constraints": [
+        "1 ≤ capacity ≤ 3,000",
+        "Up to 200,000 calls",
+        "get and put must run in O(1) on average"
+      ],
+      "examples": [
+        {
+          "input": "capacity 2: put(1, 10), put(2, 20), get(1), put(3, 30), get(2)",
+          "output": "get(1) = 10, get(2) = -1"
+        },
+        {
+          "input": "capacity 1: put(1, 10), put(1, 11), get(1)",
+          "output": "11"
+        }
+      ],
+      "approach": ["doubly linked list","doubly-linked list","linkedhashmap","ordereddict","linked list"],
+      "insight": "A hash map finds a key at once, but does not know the order of use. A doubly linked list keeps that order and can move a node in O(1). Together they make both operations O(1).",
+      "edges": [
+        {
+          "label": "capacity 1",
+          "any": ["capacity 1","capacity of 1","capacity is 1","capacity = 1","capacity one"]
+        },
+        {
+          "label": "updating an existing key",
+          "any": ["existing key","updat","already exists","key exists","same key","overwrit"]
+        },
+        {
+          "label": "get on a missing key",
+          "any": ["missing key","key is missing","not found","does not exist","absent","-1"]
+        },
+        {
+          "label": "get counts as use",
+          "any": ["get counts","get also","get must move","get refreshes","both get and put","recently used","most recent"]
+        },
+        {
+          "label": "removing the right key when full",
+          "any": ["evict","full","least recently","oldest"]
+        }
+      ],
+      "weak": "Make an LRU cache class for me with get and put.",
+      "strong": "You are an experienced C++ developer.\n\nProblem: implement a cache with a fixed capacity. The input is a series of get and put calls. get(key) returns the value or -1. put(key, value) inserts or updates. When the cache is full, evict the least recently used key.\n\nConstraints: capacity up to 3,000 and up to 200,000 calls. Both operations must be O(1) on average.\n\nApproach: combine an unordered_map from key to node with a doubly linked list ordered by use. Use dummy head and tail nodes.\n\nEdge cases: capacity 1, put on an existing key must update the value and not evict, get on a missing key, and get counts as use.\n\nSignature: class LRUCache with LRUCache(int capacity), int get(int key), void put(int key, int value)\n\nFirst explain the approach and list the helper functions. Wait for my approval, then write the class in one code block with a comment on each helper."
+    },
+    {
+      "id": "a4",
+      "title": "Collecting from every other house",
+      "topic": "Dynamic programming",
+      "entry": "maxDonation",
+      "signature": "max_donation(amounts)",
+      "statement": "A charity collects along a street. Each house has promised an amount, but the charity cannot visit two neighbouring houses on the same day. Return the largest total for one day.",
+      "constraints": [
+        "0 ≤ number of houses ≤ 100,000",
+        "0 ≤ amount ≤ 10,000"
+      ],
+      "examples": [
+        {
+          "input": "amounts = [2, 7, 9, 3, 1]",
+          "output": "12"
+        },
+        {
+          "input": "amounts = [5, 1, 1, 5]",
+          "output": "10"
+        }
+      ],
+      "approach": ["dynamic programming","dp ","dp,","dp:","dp.","memoiz","recurrence"],
+      "insight": "At each house, either skip it and keep the best so far, or visit it and add the best from two houses back. Two variables are enough, which gives O(n) time and O(1) space.",
+      "edges": [
+        {
+          "label": "no houses",
+          "any": ["empty","no houses","zero houses","0 houses"]
+        },
+        {
+          "label": "one house",
+          "any": ["one house","single house","single element","1 house","one element"]
+        },
+        {
+          "label": "skipping two houses in a row",
+          "any": ["skip two","skipping two","two in a row","[5, 1, 1, 5]","[5,1,1,5]","not just odd","alternat"]
+        },
+        {
+          "label": "equal or zero amounts",
+          "any": ["zeros","all zero","equal amounts","same amount","zero amounts","amount 0","amounts of 0"]
+        },
+        {
+          "label": "two houses",
+          "any": ["two houses","2 houses"]
+        }
+      ],
+      "weak": "Solve the house robber problem and explain it.",
+      "strong": "You are a patient Python tutor.\n\nProblem: given a list of amounts, one for each house in a row, return the largest sum of amounts when no two neighbouring houses are chosen.\n\nConstraints: up to 100,000 houses. Plain recursion is exponential, so target O(n) time and O(1) space.\n\nApproach: dynamic programming with best[i] = max(best[i - 1], best[i - 2] + amounts[i]). Keep only the last two values.\n\nEdge cases: empty list returns 0, one house, all zeros, and [5, 1, 1, 5], where two houses in a row are skipped.\n\nSignature: def max_donation(amounts)\n\nGo step by step: first state the recurrence and explain why it is correct, then show a dry run table for [2, 7, 9, 3, 1], then give the code in one block."
+    },
+    {
+      "id": "a5",
+      "title": "Count the storage zones",
+      "topic": "Graphs",
+      "entry": "countZones",
+      "signature": "countZones(vector<vector<int>>& floor)",
+      "statement": "A floor plan is a grid in which 1 is a storage cell and 0 is an aisle. Storage cells that touch on a side belong to the same zone. Diagonal contact does not count. Return the number of zones.",
+      "constraints": [
+        "0 ≤ rows, columns ≤ 1,000"
+      ],
+      "examples": [
+        {
+          "input": "floor = [[1, 1, 0], [0, 0, 0], [0, 1, 1]]",
+          "output": "2"
+        },
+        {
+          "input": "floor = [[1, 0], [0, 1]]",
+          "output": "2"
+        }
+      ],
+      "approach": ["bfs","dfs","breadth-first","depth-first","flood fill","union find","union-find"],
+      "insight": "Scan the grid. At each unvisited storage cell, count one zone and mark everything connected to it. Each cell is visited once, which gives O(rows × columns). Recursion can be too deep on a 1,000 × 1,000 grid, so a queue is safer.",
+      "edges": [
+        {
+          "label": "an empty grid",
+          "any": ["empty"]
+        },
+        {
+          "label": "no storage cells",
+          "any": ["no storage","all zeros","all 0","only aisles","all aisles","no 1s"]
+        },
+        {
+          "label": "diagonal contact",
+          "any": ["diagonal"]
+        },
+        {
+          "label": "one large zone and deep recursion",
+          "any": ["recursion depth","stack overflow","too deep","deep recursion","iterative","all ones","all 1s","one large zone"]
+        },
+        {
+          "label": "a single row or column",
+          "any": ["single row","one row","single column","one column","single cell","1 x 1","1x1"]
+        }
+      ],
+      "weak": "Code for number of islands using c++ please, make sure it works for all cases.",
+      "strong": "You are a careful C++ developer.\n\nProblem: the input is a grid of integers in which 1 is a storage cell and 0 is an aisle. Return the number of zones, where cells that touch up, down, left or right belong to one zone.\n\nConstraints: up to 1,000 rows and 1,000 columns, so up to 1,000,000 cells. Target O(rows * columns) time.\n\nApproach: scan the grid and run an iterative BFS with a queue from each unvisited 1. Do not use recursion, because one large zone could overflow the call stack. Keep a separate visited grid and do not modify the input.\n\nEdge cases: empty grid, no storage cells, cells that touch only at a diagonal, and a single row.\n\nSignature: int countZones(vector<vector<int>>& floor)\n\nFirst explain the plan and its complexity. Then write one code block with comments, and list the result for each edge case."
+    }
+  ],
+  "audits": [
+    {
+      "id": "b1",
+      "title": "Count the spending streaks",
+      "topic": "Prefix sums and hashing",
+      "lang": "python",
+      "entry": {
+        "python": "count_subarrays"
+      },
+      "params": [
+        {
+          "name": "nums",
+          "type": "int[]"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ],
+      "returns": "int",
+      "statement": "Count the continuous stretches of daily balances (which may be negative) that add up to exactly k.",
+      "chat": [
+        {
+          "who": "you",
+          "text": "Role: senior Python developer. Write count_subarrays(nums, k) that returns how many continuous subarrays sum to k. Values may be negative. Up to 100,000 values, so aim for O(n)."
+        },
+        {
+          "who": "ai",
+          "text": "Because values can be negative, a sliding window does not work. I used prefix sums with a hash map: for each prefix, I look up how many earlier prefixes equal prefix - k."
+        },
+        {
+          "who": "you",
+          "text": "Does it handle a subarray that starts at the first element, and k = 0?"
+        },
+        {
+          "who": "ai",
+          "text": "Yes. The hash map covers every starting position, and k = 0 needs no special treatment."
+        }
+      ],
+      "flawed": [
+        "def count_subarrays(nums, k):",
+        "    seen = {}",
+        "    prefix = 0",
+        "    count = 0",
+        "    for value in nums:",
+        "        prefix += value",
+        "        seen[prefix] = seen.get(prefix, 0) + 1",
+        "        count += seen.get(prefix - k, 0)",
+        "    return count"
+      ],
+      "patched": [
+        "def count_subarrays(nums, k):",
+        "    seen = {0: 1}",
+        "    prefix = 0",
+        "    count = 0",
+        "    for value in nums:",
+        "        prefix += value",
+        "        count += seen.get(prefix - k, 0)",
+        "        seen[prefix] = seen.get(prefix, 0) + 1",
+        "    return count"
+      ],
+      "flaws": [
+        {
+          "pattern": "State and initialisation",
+          "title": "The empty prefix is missing",
+          "lines": [2],
+          "why": "A subarray that starts at index 0 needs an earlier prefix of 0. The map starts empty, so those subarrays are never counted.",
+          "terms": ["prefix 0","prefix of 0","prefix sum 0","{0: 1}","{0:1}","0: 1","empty prefix","start with 0","index 0","first element","starts at the first"]
+        },
+        {
+          "pattern": "Algorithm logic",
+          "title": "The prefix is stored before the lookup",
+          "lines": [7,8],
+          "why": "With k = 0, the current prefix finds itself, so each position adds an empty subarray to the count.",
+          "terms": ["after the lookup","before the lookup","look up before","lookup before","order","before storing","before adding","before you store","k = 0","k is 0","k=0"]
+        }
+      ],
+      "followups": [
+        {
+          "text": "Two bugs. For nums = [3], k = 3 it returns 0: seed the map with prefix 0 counted once. For nums = [1], k = 0 it returns 1: do the lookup before storing the prefix. Change only these lines.",
+          "best": true,
+          "why": "It gives a failing input for each bug, names the cause and limits the change."
+        },
+        {
+          "text": "It does not work for some inputs. Please check your code again and fix all the bugs you find.",
+          "why": "It names no input and no cause, so the AI has to guess and may break working lines."
+        },
+        {
+          "text": "Rewrite it with a sliding window, because that is easier to read and also runs in O(n).",
+          "why": "A sliding window fails when values can be negative. This replaces a sound idea with a wrong one."
+        },
+        {
+          "text": "Add a special case that returns 1 when nums has one element equal to k.",
+          "why": "It hides one symptom. [3, 1] with k = 3 would still be wrong."
+        }
+      ],
+      "reply": "You are right on both points. I seeded the map with prefix 0 and moved the update after the lookup. Nothing else changed.",
+      "cases": [
+        {
+          "args": [[3],3],
+          "expected": 1,
+          "note": "The subarray starts at the first element."
+        },
+        {
+          "args": [[1],0],
+          "expected": 0,
+          "note": "k = 0, with no matching subarray."
+        },
+        {
+          "args": [[],0],
+          "expected": 0,
+          "note": "Empty input."
+        },
+        {
+          "args": [[1,-1,1,-1],0],
+          "expected": 4,
+          "note": "Negative values and overlapping matches."
+        },
+        {
+          "args": [[1,2,3],7],
+          "expected": 0,
+          "note": "The sum is never reached."
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Longest login streak",
+      "topic": "Hashing",
+      "lang": "java",
+      "entry": {
+        "java": "longestStreak"
+      },
+      "params": [
+        {
+          "name": "days",
+          "type": "int[]"
+        }
+      ],
+      "returns": "int",
+      "statement": "Given unsorted day numbers on which a user logged in, return the length of the longest run of consecutive days. The list may be empty and may hold duplicates.",
+      "chat": [
+        {
+          "who": "you",
+          "text": "Write a Java method longestStreak(int[] days) that returns the longest run of consecutive values. Up to 100,000 values, unsorted, with duplicates. Target O(n)."
+        },
+        {
+          "who": "ai",
+          "text": "I store all the values in a HashSet, which removes duplicates and gives O(1) lookups. Then I extend a run from each day."
+        },
+        {
+          "who": "you",
+          "text": "Is it really O(n)? There is a loop inside a loop."
+        },
+        {
+          "who": "ai",
+          "text": "Yes, it is O(n), because each lookup in a HashSet takes constant time."
+        }
+      ],
+      "flawed": [
+        "class Solution {",
+        "    static int longestStreak(int[] days) {",
+        "        Set<Integer> seen = new HashSet<>();",
+        "        for (int day : days) {",
+        "            seen.add(day);",
+        "        }",
+        "        int best = 1;",
+        "        for (int day : days) {",
+        "            int length = 1;",
+        "            while (seen.contains(day + length)) {",
+        "                length++;",
+        "            }",
+        "            best = Math.max(best, length);",
+        "        }",
+        "        return best;",
+        "    }",
+        "}"
+      ],
+      "patched": [
+        "class Solution {",
+        "    static int longestStreak(int[] days) {",
+        "        Set<Integer> seen = new HashSet<>();",
+        "        for (int day : days) {",
+        "            seen.add(day);",
+        "        }",
+        "        int best = 0;",
+        "        for (int day : seen) {",
+        "            if (seen.contains(day - 1)) {",
+        "                continue;",
+        "            }",
+        "            int length = 1;",
+        "            while (seen.contains(day + length)) {",
+        "                length++;",
+        "            }",
+        "            best = Math.max(best, length);",
+        "        }",
+        "        return best;",
+        "    }",
+        "}"
+      ],
+      "flaws": [
+        {
+          "pattern": "Edge cases",
+          "title": "Empty input returns 1",
+          "lines": [7],
+          "why": "best starts at 1, so an empty list reports a streak of one day.",
+          "terms": ["empty","best = 0","best to 0","start at 0","starts at 1","zero","no days","no logins"]
+        },
+        {
+          "pattern": "Performance",
+          "title": "Every day restarts the count",
+          "lines": [8,10],
+          "why": "For 1, 2, 3 … n, the run is counted again from each day, which gives O(n²). A HashSet makes each step fast but does not reduce the number of steps.",
+          "terms": ["day - 1","day-1","start of a run","start of a streak","starts a run","start of the run","previous day","o(n^2)","o(n²)","n squared","quadratic","only count from"]
+        }
+      ],
+      "followups": [
+        {
+          "text": "Tell me again whether this is O(n), and explain how a HashSet works.",
+          "why": "You already have its wrong claim. Asking for more explanation does not change the code."
+        },
+        {
+          "text": "Sort the array first and count neighbours, then remove the HashSet.",
+          "why": "Sorting takes O(n log n), which misses the O(n) target."
+        },
+        {
+          "text": "An empty list returns 1, so start best at 0. For 1..n it is O(n²): begin counting only when day - 1 is not in the set, and loop over the set. Keep the rest.",
+          "best": true,
+          "why": "It states both failures, corrects the false complexity claim and tells the AI exactly what to change."
+        },
+        {
+          "text": "Make it faster and handle the edge cases.",
+          "why": "“Faster” and “edge cases” name neither the slow part nor the failing input."
+        }
+      ],
+      "reply": "You are right: the loop restarted from every day, so it was O(n²). I now count only from the start of each run, and an empty list returns 0.",
+      "cases": [
+        {
+          "args": [[]],
+          "expected": 0,
+          "note": "Empty input."
+        },
+        {
+          "args": [{"range":[700,1,-1]}],
+          "expected": 700,
+          "note": "700 consecutive days: a nested count is far too slow."
+        },
+        {
+          "args": [[5,5,5]],
+          "expected": 1,
+          "note": "Only duplicates."
+        },
+        {
+          "args": [[100,4,200,1,3,2]],
+          "expected": 4,
+          "note": "An unsorted list with one long run."
+        },
+        {
+          "args": [[-1,0,1]],
+          "expected": 3,
+          "note": "A run that crosses zero."
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Merge the maintenance windows",
+      "topic": "Intervals and greedy",
+      "lang": "python",
+      "entry": {
+        "python": "merge_windows"
+      },
+      "params": [
+        {
+          "name": "windows",
+          "type": "int[][]"
+        }
+      ],
+      "returns": "int[][]",
+      "checksInput": true,
+      "statement": "Merge overlapping maintenance windows, each given as [start, end]. Windows that touch are merged too. The caller uses the original list afterwards, so it must not change.",
+      "chat": [
+        {
+          "who": "you",
+          "text": "Write merge_windows(windows) in Python. Each window is [start, end]. Merge windows that overlap or touch, and return them in order of start time. Do not modify the input."
+        },
+        {
+          "who": "ai",
+          "text": "I sort the windows by start time and extend the last merged window whenever the next one overlaps. This takes O(n log n) because of the sort."
+        },
+        {
+          "who": "you",
+          "text": "Will the original list stay the same for the caller?"
+        },
+        {
+          "who": "ai",
+          "text": "Yes. I build a separate result list called merged, so the input is not affected."
+        }
+      ],
+      "flawed": [
+        "def merge_windows(windows):",
+        "    windows.sort()",
+        "    merged = []",
+        "    for window in windows:",
+        "        if merged and window[0] <= merged[-1][1]:",
+        "            merged[-1][1] = window[1]",
+        "        else:",
+        "            merged.append(window)",
+        "    return merged"
+      ],
+      "patched": [
+        "def merge_windows(windows):",
+        "    merged = []",
+        "    for window in sorted(windows):",
+        "        if merged and window[0] <= merged[-1][1]:",
+        "            merged[-1][1] = max(merged[-1][1], window[1])",
+        "        else:",
+        "            merged.append(list(window))",
+        "    return merged"
+      ],
+      "flaws": [
+        {
+          "pattern": "Side effects",
+          "title": "The caller's list is changed",
+          "lines": [2,4,8],
+          "why": "sort() reorders the input list itself. merged also holds the same inner lists as the input, so extending an end changes the caller's data.",
+          "terms": ["mutat","modif","in place","in-place","sorted(","copy","original list","caller","input list","changes the input","changed the input"]
+        },
+        {
+          "pattern": "Algorithm logic",
+          "title": "A contained window shrinks the result",
+          "lines": [6],
+          "why": "For [1, 10] and [2, 3], the end becomes 3. The end must be the larger of the two.",
+          "terms": ["max(","max ","larger","contained","inside","nested","shrink","[1, 10]","[1,10]"]
+        }
+      ],
+      "followups": [
+        {
+          "text": "Why did you use sort()? Please use a better algorithm that does not need sorting.",
+          "why": "Sorting is right here. The problem is that it happens in place."
+        },
+        {
+          "text": "The input is modified: use sorted() and append a copy of each window. Also, [[1, 10], [2, 3]] gives [[1, 3]]: take the max of both ends. Keep everything else.",
+          "best": true,
+          "why": "It disproves the claim, gives a failing example and names two small changes."
+        },
+        {
+          "text": "The end times are sometimes wrong. Fix this and send me the code again.",
+          "why": "It misses the changed input and does not say when the end is wrong."
+        },
+        {
+          "text": "Add comments and type hints, and rename merged to result.",
+          "why": "It changes the style and leaves both bugs in place."
+        }
+      ],
+      "reply": "Both points are correct. sorted() returns a new list, I append a copy of each window, and the end is now the larger of the two.",
+      "cases": [
+        {
+          "args": [[[1,10],[2,3]]],
+          "expected": [[1,10]],
+          "note": "One window lies inside another."
+        },
+        {
+          "args": [[[5,6],[1,2]]],
+          "expected": [[1,2],[5,6]],
+          "note": "Unsorted input: the caller's list must keep its order."
+        },
+        {
+          "args": [[]],
+          "expected": [],
+          "note": "Empty input."
+        },
+        {
+          "args": [[[1,2],[2,4]]],
+          "expected": [[1,4]],
+          "note": "Windows that only touch."
+        },
+        {
+          "args": [[[1,4]]],
+          "expected": [[1,4]],
+          "note": "One window."
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Rotate the display to the left",
+      "topic": "Arrays and modulo",
+      "lang": "cpp",
+      "entry": {
+        "cpp": "rotateLeft"
+      },
+      "params": [
+        {
+          "name": "items",
+          "type": "int[]"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "statement": "Rotate a list of items to the left by k places. k may be larger than the list, and the list may be empty.",
+      "chat": [
+        {
+          "who": "you",
+          "text": "Write a C++ function vector<int> rotateLeft(vector<int>& items, int k). k can be from 0 to 1,000,000,000 and the vector may be empty. Return a new vector in O(n)."
+        },
+        {
+          "who": "ai",
+          "text": "Each item at index i moves to index i - k. I use the modulo operator so that the index wraps around."
+        },
+        {
+          "who": "you",
+          "text": "What happens when i - k is below zero?"
+        },
+        {
+          "who": "ai",
+          "text": "The % operator always returns a value from 0 to n - 1, so negative numbers wrap around correctly."
+        }
+      ],
+      "flawed": [
+        "vector<int> rotateLeft(vector<int>& items, int k) {",
+        "    int n = items.size();",
+        "    vector<int> result(n);",
+        "    for (int i = 0; i < n; i++) {",
+        "        int target = (i - k) % n;",
+        "        result[target] = items[i];",
+        "    }",
+        "    return result;",
+        "}"
+      ],
+      "patched": [
+        "vector<int> rotateLeft(vector<int>& items, int k) {",
+        "    int n = items.size();",
+        "    vector<int> result(n);",
+        "    for (int i = 0; i < n; i++) {",
+        "        int target = ((i - k) % n + n) % n;",
+        "        result[target] = items[i];",
+        "    }",
+        "    return result;",
+        "}"
+      ],
+      "flaws": [
+        {
+          "pattern": "Operator confusion",
+          "title": "Negative remainder",
+          "lines": [5],
+          "why": "In C++ and Java, the result of % takes the sign of the left side: (0 - 2) % 5 is -2, not 3. The index is then out of bounds. Python behaves in the way the AI described.",
+          "terms": ["negative","+ n) % n","+n)%n","below zero","less than 0","out of bounds","sign of"]
+        }
+      ],
+      "followups": [
+        {
+          "text": "In C++, (0 - 2) % 5 is -2, so items = [1,2,3,4,5], k = 2 writes to index -2. Use ((i - k) % n + n) % n. Change only that line.",
+          "best": true,
+          "why": "It corrects the false claim about % with a worked example and asks for one small change."
+        },
+        {
+          "text": "Use Python, because % works correctly there.",
+          "why": "The task asks for C++. The language is not the problem."
+        },
+        {
+          "text": "Are you sure that the modulo is correct? Please check it again.",
+          "why": "The AI has already said yes. Give it the evidence and not another question."
+        },
+        {
+          "text": "Wrap the assignment in if (target >= 0) so that it cannot crash.",
+          "why": "It stops the crash but drops the items that should wrap around."
+        }
+      ],
+      "reply": "Thank you, I was wrong about %. In C++ the remainder can be negative, so I add n and take the remainder again.",
+      "cases": [
+        {
+          "args": [[1,2,3,4,5],2],
+          "expected": [3,4,5,1,2],
+          "note": "The first items wrap around."
+        },
+        {
+          "args": [[1,2,3],7],
+          "expected": [2,3,1],
+          "note": "k is larger than the list."
+        },
+        {
+          "args": [[],4],
+          "expected": [],
+          "note": "Empty input."
+        },
+        {
+          "args": [[9,8],0],
+          "expected": [9,8],
+          "note": "No rotation."
+        },
+        {
+          "args": [[6],1000000000],
+          "expected": [6],
+          "note": "One item and a very large k."
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Next warmer reading",
+      "topic": "Stacks",
+      "lang": "java",
+      "entry": {
+        "java": "nextGreater"
+      },
+      "params": [
+        {
+          "name": "readings",
+          "type": "int[]"
+        }
+      ],
+      "returns": "int[]",
+      "statement": "For each temperature reading, return the next reading to its right that is strictly greater, or -1 if there is none. Readings may repeat.",
+      "chat": [
+        {
+          "who": "you",
+          "text": "Write a Java method int[] nextGreater(int[] readings). For each element return the next strictly greater element to its right, or -1. Up to 100,000 readings, with duplicates. Use a stack for O(n)."
+        },
+        {
+          "who": "ai",
+          "text": "I keep a stack of readings that are still waiting for a greater one. When a greater reading arrives, I pop them and record the answer in a map from reading to next greater."
+        },
+        {
+          "who": "you",
+          "text": "Does this work when the same reading appears more than once?"
+        },
+        {
+          "who": "ai",
+          "text": "Yes. Duplicates are handled by the stack, because every reading is pushed separately."
+        }
+      ],
+      "flawed": [
+        "class Solution {",
+        "    static int[] nextGreater(int[] readings) {",
+        "        Map<Integer, Integer> answer = new HashMap<>();",
+        "        Deque<Integer> stack = new ArrayDeque<>();",
+        "        for (int reading : readings) {",
+        "            while (!stack.isEmpty() && stack.peek() < reading) {",
+        "                answer.put(stack.pop(), reading);",
+        "            }",
+        "            stack.push(reading);",
+        "        }",
+        "        int[] result = new int[readings.length];",
+        "        for (int i = 0; i < readings.length; i++) {",
+        "            result[i] = answer.getOrDefault(readings[i], -1);",
+        "        }",
+        "        return result;",
+        "    }",
+        "}"
+      ],
+      "patched": [
+        "class Solution {",
+        "    static int[] nextGreater(int[] readings) {",
+        "        int[] result = new int[readings.length];",
+        "        Arrays.fill(result, -1);",
+        "        Deque<Integer> stack = new ArrayDeque<>();",
+        "        for (int i = 0; i < readings.length; i++) {",
+        "            while (!stack.isEmpty() && readings[stack.peek()] < readings[i]) {",
+        "                result[stack.pop()] = readings[i];",
+        "            }",
+        "            stack.push(i);",
+        "        }",
+        "        return result;",
+        "    }",
+        "}"
+      ],
+      "flaws": [
+        {
+          "pattern": "Algorithm logic",
+          "title": "Answers are stored by value, not by position",
+          "lines": [3,7,9,13],
+          "why": "Two equal readings share one entry in the map. For [2, 5, 2, 3], the later 2 overwrites the answer of the first one, so both show 3.",
+          "terms": ["index","indices","position","overwrit","by value","keyed by","same entry"]
+        }
+      ],
+      "followups": [
+        {
+          "text": "Replace the stack with two nested loops so that duplicates are easy to follow.",
+          "why": "It would be correct, but O(n²) is too slow for 100,000 readings."
+        },
+        {
+          "text": "Duplicates seem to be wrong. Can you handle them?",
+          "why": "It names the area, but gives no failing input and no cause."
+        },
+        {
+          "text": "Remove the duplicates from the array before the loop.",
+          "why": "Each reading needs its own answer, so removing some of them changes the result."
+        },
+        {
+          "text": "[2, 5, 2, 3] returns [3, -1, 3, -1], but it should start with 5. The map is keyed by value, so duplicates overwrite each other. Store indices on the stack and write to result[index]. Keep it O(n).",
+          "best": true,
+          "why": "It shows the wrong output, explains the cause and keeps the complexity target."
+        }
+      ],
+      "reply": "Good catch. The map could hold only one answer for each value. The stack now holds indices, and each answer goes straight to its own position.",
+      "cases": [
+        {
+          "args": [[2,5,2,3]],
+          "expected": [5,-1,3,-1],
+          "note": "The same reading twice, with different answers."
+        },
+        {
+          "args": [[4,4,4]],
+          "expected": [-1,-1,-1],
+          "note": "All readings are equal: “strictly greater” matters."
+        },
+        {
+          "args": [[]],
+          "expected": [],
+          "note": "Empty input."
+        },
+        {
+          "args": [[5,4,3]],
+          "expected": [-1,-1,-1],
+          "note": "Falling values: no answer for any of them."
+        },
+        {
+          "args": [[1,3,1,2,1,4]],
+          "expected": [3,4,2,4,4,-1],
+          "note": "Three equal readings."
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "set1",
+      "title": "Set 1: Arrays and graphs",
+      "problems": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "set2",
+      "title": "Set 2: Stacks and sliding windows",
+      "problems": [
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "set3",
+      "title": "Set 3: Parsing and trees",
+      "problems": [
+        "p5",
+        "p6"
+      ]
+    },
+    {
+      "id": "set4",
+      "title": "Set 4: Hashing and dynamic programming",
+      "problems": [
+        "p7",
+        "p8"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "p1",
+      "title": "Rotate the shift roster",
+      "topic": "Arrays and two pointers",
+      "level": "Easy–Medium",
+      "statement": "A roster lists employee numbers in shift order. Each week the roster rotates to the right by k places: the last k employees move to the front, in the same order. Return the rotated roster.",
+      "input": "A list of integers nums and an integer k.",
+      "output": "The list after k rotations to the right.",
+      "constraints": [
+        "0 ≤ number of employees ≤ 100,000",
+        "0 ≤ k ≤ 1,000,000,000"
+      ],
+      "entry": {
+        "cpp": "rotateRight",
+        "java": "rotateRight",
+        "python": "rotate_right"
+      },
+      "params": [
+        {
+          "name": "nums",
+          "type": "int[]"
+        },
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ],
+      "returns": "int[]",
+      "tests": [
+        {
+          "args": [[1,2,3,4,5],2],
+          "expected": [4,5,1,2,3],
+          "note": "A normal rotation."
+        },
+        {
+          "args": [[1,2,3],4],
+          "expected": [3,1,2],
+          "note": "k is larger than the list, so only the remainder counts."
+        },
+        {
+          "args": [[],3],
+          "expected": [],
+          "hidden": true,
+          "note": "Empty list: k mod 0 would crash."
+        },
+        {
+          "args": [[7],9],
+          "expected": [7],
+          "hidden": true,
+          "note": "One employee."
+        },
+        {
+          "args": [[1,2,3,4],0],
+          "expected": [1,2,3,4],
+          "hidden": true,
+          "note": "No rotation."
+        },
+        {
+          "args": [[1,2,3,4],4],
+          "expected": [1,2,3,4],
+          "hidden": true,
+          "note": "A full rotation gives the same list."
+        },
+        {
+          "args": [[5,5,6],1000000000],
+          "expected": [6,5,5],
+          "hidden": true,
+          "note": "A very large k is too slow one step at a time."
+        }
+      ],
+      "hints": [
+        "The value at index i moves to index i + k, wrapping around at the end. What happens when k is larger than the list?",
+        "Rotating n places changes nothing, so only k mod n matters. Handle the empty list before you take the remainder.",
+        "Compute k mod n, then build the answer from the last k values followed by the rest. To do it in place, reverse the whole list, then reverse the first k and the last n - k."
+      ],
+      "complexity": {
+        "brute": ["Move the last value to the front, k times","O(n × k)"],
+        "time": ["O(n)","Each value is copied once."],
+        "space": ["O(n)","For the new list. The three-reversal version needs O(1)."]
+      },
+      "starter": {
+        "cpp": [
+          "vector<int> rotateRight(vector<int>& nums, int k) {",
+          "    // Write your code here",
+          "    return {};",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int[] rotateRight(int[] nums, int k) {",
+          "        // Write your code here",
+          "        return new int[0];",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def rotate_right(nums, k):",
+          "    # Write your code here",
+          "    return []"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "vector<int> rotateRight(vector<int>& nums, int k) {",
+          "    int n = nums.size();",
+          "    if (n == 0) {",
+          "        return {};",
+          "    }",
+          "    k %= n;",
+          "    vector<int> result(n);",
+          "    for (int i = 0; i < n; i++) {",
+          "        result[(i + k) % n] = nums[i];",
+          "    }",
+          "    return result;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int[] rotateRight(int[] nums, int k) {",
+          "        int n = nums.length;",
+          "        if (n == 0) {",
+          "            return nums;",
+          "        }",
+          "        k %= n;",
+          "        int[] result = new int[n];",
+          "        for (int i = 0; i < n; i++) {",
+          "            result[(i + k) % n] = nums[i];",
+          "        }",
+          "        return result;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def rotate_right(nums, k):",
+          "    n = len(nums)",
+          "    if n == 0:",
+          "        return []",
+          "    k %= n",
+          "    return nums[n - k:] + nums[:n - k]"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "title": "Shortest route across the warehouse",
+      "topic": "Graphs and BFS",
+      "level": "Medium–Hard",
+      "statement": "A warehouse floor is a grid. A robot starts in the top-left cell and must reach the bottom-right cell. It moves up, down, left or right, one cell at a time, and cannot enter a blocked cell. Return the smallest number of moves.",
+      "input": "A grid with 0 for a free cell and 1 for a blocked cell.",
+      "output": "The smallest number of moves, or -1 if there is no route.",
+      "constraints": [
+        "1 ≤ rows, columns ≤ 200"
+      ],
+      "entry": {
+        "cpp": "shortestPath",
+        "java": "shortestPath",
+        "python": "shortest_path"
+      },
+      "params": [
+        {
+          "name": "grid",
+          "type": "int[][]"
+        }
+      ],
+      "returns": "int",
+      "tests": [
+        {
+          "args": [[[0,0,0],[1,1,0],[0,0,0]]],
+          "expected": 4,
+          "note": "The only route goes around the wall."
+        },
+        {
+          "args": [[[0,1],[1,0]]],
+          "expected": -1,
+          "note": "The end is walled off."
+        },
+        {
+          "args": [[[0]]],
+          "expected": 0,
+          "hidden": true,
+          "note": "Start and end are the same cell: 0 moves."
+        },
+        {
+          "args": [[[1,0],[0,0]]],
+          "expected": -1,
+          "hidden": true,
+          "note": "The start is blocked."
+        },
+        {
+          "args": [[[0,0],[0,1]]],
+          "expected": -1,
+          "hidden": true,
+          "note": "The end is blocked."
+        },
+        {
+          "args": [[[0,0,0,0]]],
+          "expected": 3,
+          "hidden": true,
+          "note": "A single row."
+        },
+        {
+          "args": [[[0,1,0,0,0],[0,1,0,1,0],[0,0,0,1,0],[1,1,1,1,0],[0,0,0,0,0]]],
+          "expected": 12,
+          "hidden": true,
+          "note": "The route must sometimes move up."
+        }
+      ],
+      "hints": [
+        "Count moves, not cells, so a 1 × 1 free grid needs 0. The start or the end may be blocked.",
+        "Every move costs the same, so breadth-first search reaches each cell by a shortest route the first time.",
+        "Keep a queue of cells and a table of distances, filled with -1 for “not visited”. Mark a cell when you add it to the queue, not when you take it out."
+      ],
+      "complexity": {
+        "brute": ["Try every route with recursion","exponential"],
+        "time": ["O(rows × columns)","Each cell enters the queue at most once."],
+        "space": ["O(rows × columns)","For the distance table and the queue."]
+      },
+      "starter": {
+        "cpp": [
+          "int shortestPath(vector<vector<int>>& grid) {",
+          "    // Write your code here",
+          "    return 0;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int shortestPath(int[][] grid) {",
+          "        // Write your code here",
+          "        return 0;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def shortest_path(grid):",
+          "    # Write your code here",
+          "    return 0"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "int shortestPath(vector<vector<int>>& grid) {",
+          "    int rows = grid.size(), cols = grid[0].size();",
+          "    if (grid[0][0] == 1) {",
+          "        return -1;",
+          "    }",
+          "    vector<vector<int>> dist(rows, vector<int>(cols, -1));",
+          "    queue<pair<int, int>> cells;",
+          "    dist[0][0] = 0;",
+          "    cells.push({0, 0});",
+          "    int dr[] = {1, -1, 0, 0};",
+          "    int dc[] = {0, 0, 1, -1};",
+          "    while (!cells.empty()) {",
+          "        auto [r, c] = cells.front();",
+          "        cells.pop();",
+          "        for (int d = 0; d < 4; d++) {",
+          "            int nr = r + dr[d], nc = c + dc[d];",
+          "            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;",
+          "            if (grid[nr][nc] == 1 || dist[nr][nc] != -1) continue;",
+          "            dist[nr][nc] = dist[r][c] + 1;",
+          "            cells.push({nr, nc});",
+          "        }",
+          "    }",
+          "    return dist[rows - 1][cols - 1];",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int shortestPath(int[][] grid) {",
+          "        int rows = grid.length, cols = grid[0].length;",
+          "        if (grid[0][0] == 1) {",
+          "            return -1;",
+          "        }",
+          "        int[][] dist = new int[rows][cols];",
+          "        for (int[] row : dist) {",
+          "            Arrays.fill(row, -1);",
+          "        }",
+          "        Queue<int[]> cells = new ArrayDeque<>();",
+          "        dist[0][0] = 0;",
+          "        cells.add(new int[]{0, 0});",
+          "        int[][] moves = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};",
+          "        while (!cells.isEmpty()) {",
+          "            int[] cell = cells.poll();",
+          "            for (int[] move : moves) {",
+          "                int r = cell[0] + move[0], c = cell[1] + move[1];",
+          "                if (r < 0 || c < 0 || r >= rows || c >= cols) continue;",
+          "                if (grid[r][c] == 1 || dist[r][c] != -1) continue;",
+          "                dist[r][c] = dist[cell[0]][cell[1]] + 1;",
+          "                cells.add(new int[]{r, c});",
+          "            }",
+          "        }",
+          "        return dist[rows - 1][cols - 1];",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "from collections import deque",
+          "",
+          "",
+          "def shortest_path(grid):",
+          "    rows, cols = len(grid), len(grid[0])",
+          "    if grid[0][0] == 1:",
+          "        return -1",
+          "    dist = [[-1] * cols for _ in range(rows)]",
+          "    dist[0][0] = 0",
+          "    cells = deque([(0, 0)])",
+          "    while cells:",
+          "        r, c = cells.popleft()",
+          "        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:",
+          "            nr, nc = r + dr, c + dc",
+          "            if not (0 <= nr < rows and 0 <= nc < cols):",
+          "                continue",
+          "            if grid[nr][nc] == 1 or dist[nr][nc] != -1:",
+          "                continue",
+          "            dist[nr][nc] = dist[r][c] + 1",
+          "            cells.append((nr, nc))",
+          "    return dist[rows - 1][cols - 1]"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "title": "Check the formula brackets",
+      "topic": "Stacks",
+      "level": "Easy–Medium",
+      "statement": "A spreadsheet must reject formulas whose brackets do not match. The brackets are ( ), [ ] and { }. Each closing bracket must match the most recent open one. Ignore every other character.",
+      "input": "A string of printable ASCII characters. It may be empty.",
+      "output": "true if all the brackets match in the right order, otherwise false.",
+      "constraints": [
+        "0 ≤ length ≤ 100,000"
+      ],
+      "entry": {
+        "cpp": "isBalanced",
+        "java": "isBalanced",
+        "python": "is_balanced"
+      },
+      "params": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": "bool",
+      "tests": [
+        {
+          "args": ["(a + [b * c])"],
+          "expected": true,
+          "note": "Nested brackets of two types."
+        },
+        {
+          "args": ["([)]"],
+          "expected": false,
+          "note": "Equal counts, wrong order."
+        },
+        {
+          "args": [""],
+          "expected": true,
+          "note": "No brackets at all."
+        },
+        {
+          "args": ["(("],
+          "expected": false,
+          "hidden": true,
+          "note": "Open brackets are left at the end."
+        },
+        {
+          "args": ["())"],
+          "expected": false,
+          "hidden": true,
+          "note": "A closing bracket meets an empty stack."
+        },
+        {
+          "args": ["{[()()]}"],
+          "expected": true,
+          "hidden": true,
+          "note": "Deep nesting with neighbours."
+        },
+        {
+          "args": ["]"],
+          "expected": false,
+          "hidden": true,
+          "note": "Starts with a closing bracket."
+        }
+      ],
+      "hints": [
+        "Counting each type is not enough, because “([)]” has equal counts but is wrong.",
+        "The most recent open bracket must close first. Last in, first out means a stack.",
+        "Push open brackets. On a closing bracket, fail if the stack is empty or its top does not match, otherwise pop. At the end the stack must be empty."
+      ],
+      "complexity": {
+        "brute": ["Remove “()”, “[]” and “{}” again and again","O(n²)"],
+        "time": ["O(n)","Each character is pushed and popped at most once."],
+        "space": ["O(n)","The stack may hold every character."]
+      },
+      "starter": {
+        "cpp": [
+          "bool isBalanced(string text) {",
+          "    // Write your code here",
+          "    return false;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static boolean isBalanced(String text) {",
+          "        // Write your code here",
+          "        return false;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def is_balanced(text):",
+          "    # Write your code here",
+          "    return False"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "bool isBalanced(string text) {",
+          "    vector<char> open;",
+          "    for (char c : text) {",
+          "        if (c == '(' || c == '[' || c == '{') {",
+          "            open.push_back(c);",
+          "        } else if (c == ')' || c == ']' || c == '}') {",
+          "            char match = c == ')' ? '(' : c == ']' ? '[' : '{';",
+          "            if (open.empty() || open.back() != match) {",
+          "                return false;",
+          "            }",
+          "            open.pop_back();",
+          "        }",
+          "    }",
+          "    return open.empty();",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static boolean isBalanced(String text) {",
+          "        Deque<Character> open = new ArrayDeque<>();",
+          "        for (char c : text.toCharArray()) {",
+          "            if (c == '(' || c == '[' || c == '{') {",
+          "                open.push(c);",
+          "            } else if (c == ')' || c == ']' || c == '}') {",
+          "                char match = c == ')' ? '(' : c == ']' ? '[' : '{';",
+          "                if (open.isEmpty() || open.pop() != match) {",
+          "                    return false;",
+          "                }",
+          "            }",
+          "        }",
+          "        return open.isEmpty();",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def is_balanced(text):",
+          "    match = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+          "    stack = []",
+          "    for c in text:",
+          "        if c in \"([{\":",
+          "            stack.append(c)",
+          "        elif c in match:",
+          "            if not stack or stack.pop() != match[c]:",
+          "                return False",
+          "    return not stack"
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "title": "Longest run without a repeat",
+      "topic": "Strings and sliding window",
+      "level": "Medium–Hard",
+      "statement": "A keypad test records the keys a tester pressed as a string. Find the length of the longest stretch of neighbouring keys in which no key appears twice. Upper and lower case count as different keys.",
+      "input": "A string of printable ASCII characters. It may be empty.",
+      "output": "The length of the longest substring with no repeated character.",
+      "constraints": [
+        "0 ≤ length ≤ 100,000"
+      ],
+      "entry": {
+        "cpp": "longestUnique",
+        "java": "longestUnique",
+        "python": "longest_unique"
+      },
+      "params": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": "int",
+      "tests": [
+        {
+          "args": ["abcabcbb"],
+          "expected": 3,
+          "note": "“abc” is the longest stretch."
+        },
+        {
+          "args": ["pwwkew"],
+          "expected": 3,
+          "note": "The answer lies in the middle."
+        },
+        {
+          "args": [""],
+          "expected": 0,
+          "hidden": true,
+          "note": "Empty string."
+        },
+        {
+          "args": ["bbbb"],
+          "expected": 1,
+          "hidden": true,
+          "note": "Every character is the same."
+        },
+        {
+          "args": ["abba"],
+          "expected": 2,
+          "hidden": true,
+          "note": "The left edge must not move backwards."
+        },
+        {
+          "args": ["aA1 !"],
+          "expected": 5,
+          "hidden": true,
+          "note": "Case, digits, spaces and symbols are all different."
+        },
+        {
+          "args": ["tmmzuxt"],
+          "expected": 5,
+          "hidden": true,
+          "note": "An old repeat lies outside the window."
+        }
+      ],
+      "hints": [
+        "A substring is continuous. For “pwwkew” the answer is 3 (“wke”), and “pwke” does not count.",
+        "Keep a window that never holds a repeat. When a repeat arrives, you do not need to start again.",
+        "Store the last index of each character. If the current character was seen inside the window, move the left edge to one place after that index. Never move the left edge backwards."
+      ],
+      "complexity": {
+        "brute": ["Check every substring","O(n³)"],
+        "time": ["O(n)","The right edge visits each character once."],
+        "space": ["O(c)","One entry for each different character."]
+      },
+      "starter": {
+        "cpp": [
+          "int longestUnique(string text) {",
+          "    // Write your code here",
+          "    return 0;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int longestUnique(String text) {",
+          "        // Write your code here",
+          "        return 0;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def longest_unique(text):",
+          "    # Write your code here",
+          "    return 0"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "int longestUnique(string text) {",
+          "    unordered_map<char, int> last;",
+          "    int left = 0, best = 0;",
+          "    for (int right = 0; right < (int)text.size(); right++) {",
+          "        char c = text[right];",
+          "        if (last.count(c)) {",
+          "            left = max(left, last[c] + 1);",
+          "        }",
+          "        last[c] = right;",
+          "        best = max(best, right - left + 1);",
+          "    }",
+          "    return best;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int longestUnique(String text) {",
+          "        Map<Character, Integer> last = new HashMap<>();",
+          "        int left = 0, best = 0;",
+          "        for (int right = 0; right < text.length(); right++) {",
+          "            char c = text.charAt(right);",
+          "            if (last.containsKey(c)) {",
+          "                left = Math.max(left, last.get(c) + 1);",
+          "            }",
+          "            last.put(c, right);",
+          "            best = Math.max(best, right - left + 1);",
+          "        }",
+          "        return best;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def longest_unique(text):",
+          "    last = {}",
+          "    left = best = 0",
+          "    for right, c in enumerate(text):",
+          "        if c in last:",
+          "            left = max(left, last[c] + 1)",
+          "        last[c] = right",
+          "        best = max(best, right - left + 1)",
+          "    return best"
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "title": "Compress the sensor log",
+      "topic": "Strings and parsing",
+      "level": "Easy–Medium",
+      "statement": "A sensor writes one letter for each reading. Replace each run of the same letter by the letter and the length of the run. Leave out the number when the run has length 1. If the result is not shorter than the original, return the original.",
+      "input": "A string of letters. It may be empty.",
+      "output": "The compressed string, or the original if compressing does not make it shorter.",
+      "constraints": [
+        "0 ≤ length ≤ 100,000"
+      ],
+      "entry": {
+        "cpp": "compress",
+        "java": "compress",
+        "python": "compress"
+      },
+      "params": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": "string",
+      "tests": [
+        {
+          "args": ["aabccc"],
+          "expected": "a2bc3",
+          "note": "Runs of 2, 1 and 3."
+        },
+        {
+          "args": ["aabb"],
+          "expected": "aabb",
+          "note": "The result has the same length, so return the original."
+        },
+        {
+          "args": [""],
+          "expected": "",
+          "hidden": true,
+          "note": "Empty string."
+        },
+        {
+          "args": ["abc"],
+          "expected": "abc",
+          "hidden": true,
+          "note": "No runs at all."
+        },
+        {
+          "args": ["zzzzzzzzzzzz"],
+          "expected": "z12",
+          "hidden": true,
+          "note": "A run of 12 needs two digits."
+        },
+        {
+          "args": ["aaAAA"],
+          "expected": "a2A3",
+          "hidden": true,
+          "note": "Upper and lower case are different letters."
+        },
+        {
+          "args": ["abbbb"],
+          "expected": "ab4",
+          "hidden": true,
+          "note": "The last run must not be lost."
+        }
+      ],
+      "hints": [
+        "“aabccc” becomes “a2bc3”. For “aabb” the result “a2b2” is no shorter, so return “aabb”.",
+        "Scan once and keep the start of the current run. A run ends when the letter changes or the text ends.",
+        "For each run, add the letter, then add the length if it is above 1. Use a string builder in Java, because adding to a String in a loop copies it each time. Compare the lengths at the end."
+      ],
+      "complexity": {
+        "brute": ["Count each run again for every character","O(n²)"],
+        "time": ["O(n)","Each character belongs to one run."],
+        "space": ["O(n)","For the result."]
+      },
+      "starter": {
+        "cpp": [
+          "string compress(string text) {",
+          "    // Write your code here",
+          "    return \"\";",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static String compress(String text) {",
+          "        // Write your code here",
+          "        return \"\";",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def compress(text):",
+          "    # Write your code here",
+          "    return \"\""
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "string compress(string text) {",
+          "    string result;",
+          "    int n = text.size();",
+          "    int i = 0;",
+          "    while (i < n) {",
+          "        int j = i;",
+          "        while (j < n && text[j] == text[i]) {",
+          "            j++;",
+          "        }",
+          "        result += text[i];",
+          "        if (j - i > 1) {",
+          "            result += to_string(j - i);",
+          "        }",
+          "        i = j;",
+          "    }",
+          "    return result.size() < text.size() ? result : text;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static String compress(String text) {",
+          "        StringBuilder result = new StringBuilder();",
+          "        int n = text.length();",
+          "        int i = 0;",
+          "        while (i < n) {",
+          "            int j = i;",
+          "            while (j < n && text.charAt(j) == text.charAt(i)) {",
+          "                j++;",
+          "            }",
+          "            result.append(text.charAt(i));",
+          "            if (j - i > 1) {",
+          "                result.append(j - i);",
+          "            }",
+          "            i = j;",
+          "        }",
+          "        return result.length() < n ? result.toString() : text;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def compress(text):",
+          "    parts = []",
+          "    i = 0",
+          "    while i < len(text):",
+          "        j = i",
+          "        while j < len(text) and text[j] == text[i]:",
+          "            j += 1",
+          "        parts.append(text[i])",
+          "        if j - i > 1:",
+          "            parts.append(str(j - i))",
+          "        i = j",
+          "    result = \"\".join(parts)",
+          "    return result if len(result) < len(text) else text"
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "title": "Read the org chart by level",
+      "topic": "Trees",
+      "level": "Medium–Hard",
+      "statement": "An org chart is stored as a binary tree of employee numbers. List the employees level by level, from the top down, and from left to right within each level.",
+      "input": "The root of a binary tree, or null for an empty chart. TreeNode has the fields val, left and right, and is already defined. The tests show the tree in level order, with null for a missing child.",
+      "output": "One list for each level.",
+      "constraints": [
+        "0 ≤ number of nodes ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "levelOrder",
+        "java": "levelOrder",
+        "python": "level_order"
+      },
+      "params": [
+        {
+          "name": "root",
+          "type": "tree"
+        }
+      ],
+      "returns": "int[][]",
+      "tests": [
+        {
+          "args": [[3,9,20,null,null,15,7]],
+          "expected": [[3],[9,20],[15,7]],
+          "note": "Three levels."
+        },
+        {
+          "args": [[1]],
+          "expected": [[1]],
+          "note": "Only a root."
+        },
+        {
+          "args": [[]],
+          "expected": [],
+          "hidden": true,
+          "note": "An empty chart gives []."
+        },
+        {
+          "args": [[1,2,null,3,null,4]],
+          "expected": [[1],[2],[3],[4]],
+          "hidden": true,
+          "note": "A chain on the left."
+        },
+        {
+          "args": [[1,null,2,null,3]],
+          "expected": [[1],[2],[3]],
+          "hidden": true,
+          "note": "A chain on the right."
+        },
+        {
+          "args": [[1,2,3,4,null,null,5]],
+          "expected": [[1],[2,3],[4,5]],
+          "hidden": true,
+          "note": "Gaps inside a level."
+        },
+        {
+          "args": [[5,5,5,5]],
+          "expected": [[5],[5,5],[5]],
+          "hidden": true,
+          "note": "Repeated values."
+        }
+      ],
+      "hints": [
+        "The output is a list of lists. An empty tree gives an empty list, not a list that holds an empty list.",
+        "A queue visits nodes level by level. The difficulty is knowing where one level ends.",
+        "At the start of each round, the queue holds exactly one level. Save its size, take out that many nodes, and add their children for the next round."
+      ],
+      "complexity": {
+        "brute": ["Find the height, then walk the tree again for each level","O(n²) for a tree that is a chain"],
+        "time": ["O(n)","Each node enters and leaves the queue once."],
+        "space": ["O(n)","The widest level can hold about half of the nodes."]
+      },
+      "starter": {
+        "cpp": [
+          "vector<vector<int>> levelOrder(TreeNode* root) {",
+          "    // Write your code here",
+          "    return {};",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static List<List<Integer>> levelOrder(TreeNode root) {",
+          "        // Write your code here",
+          "        return new ArrayList<>();",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def level_order(root):",
+          "    # Write your code here",
+          "    return []"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "vector<vector<int>> levelOrder(TreeNode* root) {",
+          "    vector<vector<int>> levels;",
+          "    if (root == nullptr) {",
+          "        return levels;",
+          "    }",
+          "    queue<TreeNode*> nodes;",
+          "    nodes.push(root);",
+          "    while (!nodes.empty()) {",
+          "        int size = nodes.size();",
+          "        vector<int> level;",
+          "        for (int i = 0; i < size; i++) {",
+          "            TreeNode* node = nodes.front();",
+          "            nodes.pop();",
+          "            level.push_back(node->val);",
+          "            if (node->left != nullptr) nodes.push(node->left);",
+          "            if (node->right != nullptr) nodes.push(node->right);",
+          "        }",
+          "        levels.push_back(level);",
+          "    }",
+          "    return levels;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static List<List<Integer>> levelOrder(TreeNode root) {",
+          "        List<List<Integer>> levels = new ArrayList<>();",
+          "        if (root == null) {",
+          "            return levels;",
+          "        }",
+          "        Queue<TreeNode> nodes = new LinkedList<>();",
+          "        nodes.add(root);",
+          "        while (!nodes.isEmpty()) {",
+          "            int size = nodes.size();",
+          "            List<Integer> level = new ArrayList<>();",
+          "            for (int i = 0; i < size; i++) {",
+          "                TreeNode node = nodes.poll();",
+          "                level.add(node.val);",
+          "                if (node.left != null) nodes.add(node.left);",
+          "                if (node.right != null) nodes.add(node.right);",
+          "            }",
+          "            levels.add(level);",
+          "        }",
+          "        return levels;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "from collections import deque",
+          "",
+          "",
+          "def level_order(root):",
+          "    if root is None:",
+          "        return []",
+          "    levels = []",
+          "    nodes = deque([root])",
+          "    while nodes:",
+          "        level = []",
+          "        for _ in range(len(nodes)):",
+          "            node = nodes.popleft()",
+          "            level.append(node.val)",
+          "            if node.left:",
+          "                nodes.append(node.left)",
+          "            if node.right:",
+          "                nodes.append(node.right)",
+          "        levels.append(level)",
+          "    return levels"
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "title": "Group the scrambled tags",
+      "topic": "Hashing and frequency maps",
+      "level": "Easy–Medium",
+      "statement": "Product tags were typed with their letters in the wrong order. Put tags that use exactly the same letters into one group. List the groups in the order in which their first tag appears, and keep the tags in their original order.",
+      "input": "A list of lower-case words. A word may be empty, and words may repeat.",
+      "output": "A list of groups, each a list of words.",
+      "constraints": [
+        "0 ≤ number of words ≤ 10,000",
+        "0 ≤ word length ≤ 100"
+      ],
+      "entry": {
+        "cpp": "groupAnagrams",
+        "java": "groupAnagrams",
+        "python": "group_anagrams"
+      },
+      "params": [
+        {
+          "name": "words",
+          "type": "string[]"
+        }
+      ],
+      "returns": "string[][]",
+      "tests": [
+        {
+          "args": [["eat","tea","tan","ate","nat","bat"]],
+          "expected": [["eat","tea","ate"],["tan","nat"],["bat"]],
+          "note": "Three groups."
+        },
+        {
+          "args": [["aab","abb"]],
+          "expected": [["aab"],["abb"]],
+          "note": "Same letters, different counts."
+        },
+        {
+          "args": [[]],
+          "expected": [],
+          "hidden": true,
+          "note": "No words."
+        },
+        {
+          "args": [["",""]],
+          "expected": [["",""]],
+          "hidden": true,
+          "note": "Empty words belong together."
+        },
+        {
+          "args": [["a"]],
+          "expected": [["a"]],
+          "hidden": true,
+          "note": "One word."
+        },
+        {
+          "args": [["ab","ab","ba"]],
+          "expected": [["ab","ab","ba"]],
+          "hidden": true,
+          "note": "Repeated words are all kept."
+        },
+        {
+          "args": [["z","y","z"]],
+          "expected": [["z","z"],["y"]],
+          "hidden": true,
+          "note": "Order of first appearance, not alphabetical order."
+        }
+      ],
+      "hints": [
+        "Two words belong together if their letters match in number, not only in kind. “aab” and “abb” are different.",
+        "Give every group one shared key, so that a hash map can find it at once.",
+        "Use the sorted letters as the key. Store the index of each group in the map, so that the groups stay in order of first appearance."
+      ],
+      "complexity": {
+        "brute": ["Compare every pair of words","O(n² × m)"],
+        "time": ["O(n × m log m)","For n words of length m, each word is sorted once. Counting letters instead gives O(n × m)."],
+        "space": ["O(n × m)","For the keys and the groups."]
+      },
+      "starter": {
+        "cpp": [
+          "vector<vector<string>> groupAnagrams(vector<string>& words) {",
+          "    // Write your code here",
+          "    return {};",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static List<List<String>> groupAnagrams(String[] words) {",
+          "        // Write your code here",
+          "        return new ArrayList<>();",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def group_anagrams(words):",
+          "    # Write your code here",
+          "    return []"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "vector<vector<string>> groupAnagrams(vector<string>& words) {",
+          "    vector<vector<string>> groups;",
+          "    unordered_map<string, int> position;",
+          "    for (const string& word : words) {",
+          "        string key = word;",
+          "        sort(key.begin(), key.end());",
+          "        if (!position.count(key)) {",
+          "            position[key] = groups.size();",
+          "            groups.push_back({});",
+          "        }",
+          "        groups[position[key]].push_back(word);",
+          "    }",
+          "    return groups;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static List<List<String>> groupAnagrams(String[] words) {",
+          "        Map<String, List<String>> groups = new LinkedHashMap<>();",
+          "        for (String word : words) {",
+          "            char[] letters = word.toCharArray();",
+          "            Arrays.sort(letters);",
+          "            String key = new String(letters);",
+          "            groups.computeIfAbsent(key, x -> new ArrayList<>()).add(word);",
+          "        }",
+          "        return new ArrayList<>(groups.values());",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def group_anagrams(words):",
+          "    groups = {}",
+          "    for word in words:",
+          "        key = \"\".join(sorted(word))",
+          "        groups.setdefault(key, []).append(word)",
+          "    return list(groups.values())"
+        ]
+      }
+    },
+    {
+      "id": "p8",
+      "title": "Fewest coins for the kiosk",
+      "topic": "Dynamic programming",
+      "level": "Medium–Hard",
+      "statement": "A kiosk gives change in coins and has an unlimited supply of each kind. Return the smallest number of coins that add up to the amount.",
+      "input": "A list of different coin values, and an amount.",
+      "output": "The smallest number of coins, or -1 if the amount cannot be made.",
+      "constraints": [
+        "1 ≤ number of coin values ≤ 12",
+        "1 ≤ coin value ≤ 10,000",
+        "0 ≤ amount ≤ 10,000"
+      ],
+      "entry": {
+        "cpp": "coinChange",
+        "java": "coinChange",
+        "python": "coin_change"
+      },
+      "params": [
+        {
+          "name": "coins",
+          "type": "int[]"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        }
+      ],
+      "returns": "int",
+      "tests": [
+        {
+          "args": [[1,2,5],11],
+          "expected": 3,
+          "note": "5 + 5 + 1."
+        },
+        {
+          "args": [[2],3],
+          "expected": -1,
+          "note": "An odd amount cannot be made from 2s."
+        },
+        {
+          "args": [[1,3,4],6],
+          "expected": 2,
+          "note": "The greedy choice gives 3 coins. The best is 2."
+        },
+        {
+          "args": [[1],0],
+          "expected": 0,
+          "hidden": true,
+          "note": "Amount 0 needs no coins."
+        },
+        {
+          "args": [[5,10],3],
+          "expected": -1,
+          "hidden": true,
+          "note": "Every coin is too large."
+        },
+        {
+          "args": [[7],14],
+          "expected": 2,
+          "hidden": true,
+          "note": "One kind of coin, used twice."
+        },
+        {
+          "args": [[9,6,5,1],11],
+          "expected": 2,
+          "hidden": true,
+          "note": "The coins are not sorted."
+        }
+      ],
+      "hints": [
+        "An amount of 0 needs 0 coins. Some amounts cannot be made at all.",
+        "Taking the largest coin first fails. For coins 1, 3, 4 and amount 6 it gives 4 + 1 + 1, but 3 + 3 is better.",
+        "Let best[a] be the fewest coins for amount a. For each coin c that fits, best[a] = min(best[a], best[a - c] + 1). Fill from 1 up to the amount, and use amount + 1 for “not possible”."
+      ],
+      "complexity": {
+        "brute": ["Try every combination with recursion","exponential"],
+        "time": ["O(amount × coins)","Each amount looks at each coin once."],
+        "space": ["O(amount)","One entry for each amount."]
+      },
+      "starter": {
+        "cpp": [
+          "int coinChange(vector<int>& coins, int amount) {",
+          "    // Write your code here",
+          "    return 0;",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int coinChange(int[] coins, int amount) {",
+          "        // Write your code here",
+          "        return 0;",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def coin_change(coins, amount):",
+          "    # Write your code here",
+          "    return 0"
+        ]
+      },
+      "solution": {
+        "cpp": [
+          "int coinChange(vector<int>& coins, int amount) {",
+          "    vector<int> best(amount + 1, amount + 1);",
+          "    best[0] = 0;",
+          "    for (int a = 1; a <= amount; a++) {",
+          "        for (int coin : coins) {",
+          "            if (coin <= a) {",
+          "                best[a] = min(best[a], best[a - coin] + 1);",
+          "            }",
+          "        }",
+          "    }",
+          "    return best[amount] > amount ? -1 : best[amount];",
+          "}"
+        ],
+        "java": [
+          "class Solution {",
+          "    static int coinChange(int[] coins, int amount) {",
+          "        int[] best = new int[amount + 1];",
+          "        Arrays.fill(best, amount + 1);",
+          "        best[0] = 0;",
+          "        for (int a = 1; a <= amount; a++) {",
+          "            for (int coin : coins) {",
+          "                if (coin <= a) {",
+          "                    best[a] = Math.min(best[a], best[a - coin] + 1);",
+          "                }",
+          "            }",
+          "        }",
+          "        return best[amount] > amount ? -1 : best[amount];",
+          "    }",
+          "}"
+        ],
+        "python": [
+          "def coin_change(coins, amount):",
+          "    best = [0] + [amount + 1] * amount",
+          "    for a in range(1, amount + 1):",
+          "        for coin in coins:",
+          "            if coin <= a:",
+          "                best[a] = min(best[a], best[a - coin] + 1)",
+          "    return -1 if best[amount] > amount else best[amount]"
+        ]
+      }
+    }
+  ]
+}

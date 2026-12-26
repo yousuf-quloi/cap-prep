@@ -1,0 +1,64 @@
+{
+  "passages": [
+    { "id": "r1", "title": "Anchor days at Northlane Systems", "kind": "Workplace policy case study",
+      "paragraphs": [
+        "When Northlane Systems, a software services firm with 2,400 employees, ended its fully remote arrangement, its leadership did not ask everyone to return to the office full time. Instead, it introduced “anchor days”: each team would choose two days a week on which all of its members would work from the same office. The remaining three days were left to individual choice. The policy was meant to settle a long argument between managers who missed spontaneous conversation and employees who had built their lives around working from home.",
+        "The first results, gathered after six months, were mixed. Teams that used their anchor days for planning, design reviews and mentoring reported that decisions which had earlier taken a week of messages were now settled in an afternoon. New joiners benefited most: the average time they needed before handling a client task independently fell from eleven weeks to eight. However, teams that simply carried on with their usual video calls, only now from adjacent desks, reported no improvement at all. Several of their members described the commute as a cost without a return.",
+        "A second problem was less expected. Because teams were free to choose their own days, nearly seventy per cent of them selected Tuesday and Wednesday. On those days meeting rooms were booked out by nine in the morning, while on Fridays entire floors stood empty. The facilities department proposed assigning days centrally. The human resources department disagreed, arguing that the right to choose was the main reason employees had accepted the policy in the first place.",
+        "The compromise adopted in the seventh month was modest. Teams kept the right to choose, but at least one of their two days had to fall on a Monday, Thursday or Friday. In addition, each team was asked to publish a short note stating what its anchor days were for. Teams that could not describe a purpose were not penalised; they were offered a session with a workplace coach instead.",
+        "It would be premature to call the policy a success. Northlane has not yet published figures for the period after the compromise. The company's own report cautions that the fall in onboarding time coincided with a redesigned training programme. What the pilot does suggest is narrower and perhaps more useful: presence by itself changed very little, whereas presence with an agreed purpose changed how quickly people decided and learned."
+      ],
+      "questions": [
+        { "id": "r1q1", "skill": "Main idea", "prompt": "Which statement best expresses the main idea of the passage?",
+          "options": ["Companies should let every employee decide where to work.", "Office attendance helped mainly when teams had a clear reason for it.", "Northlane's policy failed because teams chose the same days.", "Remote work slows down the training of new employees."], "answer": 1,
+          "evidence": "What the pilot does suggest is narrower and perhaps more useful: presence by itself changed very little, whereas presence with an agreed purpose changed how quickly people decided and learned.",
+          "explanation": "The closing sentence draws the whole case together: purpose mattered, presence alone did not. The crowding problem is one detail, and the passage makes no general claim about all companies or all remote work." },
+        { "id": "r1q2", "skill": "Tone", "prompt": "The author's tone towards the policy is best described as",
+          "options": ["enthusiastic and persuasive.", "dismissive and sarcastic.", "measured and cautious.", "alarmed and critical."], "answer": 2,
+          "evidence": "It would be premature to call the policy a success.",
+          "explanation": "“Premature” holds back judgement without rejecting the policy. The author reports gains and problems with equal weight." },
+        { "id": "r1q3", "skill": "Detail", "prompt": "Why did the human resources department oppose assigning days centrally?",
+          "options": ["Employees had accepted the policy largely because they could choose.", "The facilities department had no authority over working hours.", "Meeting rooms would still have been overbooked.", "Central assignment would have cost too much."], "answer": 0,
+          "evidence": "The human resources department disagreed, arguing that the right to choose was the main reason employees had accepted the policy in the first place.",
+          "explanation": "The reason is stated directly. Cost and authority are never mentioned, and nobody argued that rooms would stay overbooked." },
+        { "id": "r1q4", "skill": "Inference", "prompt": "What can be inferred about the fall in onboarding time from eleven weeks to eight?",
+          "options": ["It was caused by the redesigned training programme.", "It would have been larger with three anchor days.", "It was reversed after the compromise.", "It cannot safely be credited to anchor days alone."], "answer": 3,
+          "evidence": "The company's own report cautions that the fall in onboarding time coincided with a redesigned training programme.",
+          "explanation": "Two changes happened together, so the passage supports doubt about the cause. Option A goes too far the other way: “coincided with” does not mean “was caused by”." },
+        { "id": "r1q5", "skill": "Inference", "prompt": "After the seventh month, which pair of anchor days would break the rules?",
+          "options": ["Monday and Tuesday", "Tuesday and Wednesday", "Wednesday and Friday", "Thursday and Friday"], "answer": 1,
+          "evidence": "Teams kept the right to choose, but at least one of their two days had to fall on a Monday, Thursday or Friday.",
+          "explanation": "Tuesday and Wednesday is the only pair with no Monday, Thursday or Friday in it." }
+      ] },
+    { "id": "r2", "title": "The claims assistant at Meridian Assurance", "kind": "Technology adoption case study",
+      "paragraphs": [
+        "Meridian Assurance, an insurance company, receives about 9,000 motor claims a month. In January it began using an AI tool to read each incoming claim, summarise it and suggest one of three routes: fast payment, standard review or specialist investigation. The tool did not make the decision. A claims handler saw the suggestion, could accept or change it, and remained accountable for the outcome.",
+        "The gains were visible quickly. The median time to settle a simple claim dropped from nine days to four, and handlers said that the summaries spared them the dullest part of the job. Customer complaints about delay fell by a third. Encouraged, the operations team proposed extending the tool to home insurance by April.",
+        "An internal audit in March slowed that plan. The auditors examined 600 claims and found that handlers had accepted the tool's suggestion in 97 per cent of cases. In a separate exercise, experienced handlers who reviewed the same claims without seeing the suggestion agreed with it only 88 per cent of the time. The difference implied that some handlers were approving suggestions they would have questioned had they been working alone. The auditors did not accuse anyone of carelessness. They pointed out that the screen displayed the suggestion before the claim itself, and that handlers were measured on speed but not on the quality of their overrides.",
+        "The company made three changes. The claim now appears first, and the suggestion is revealed only after the handler has recorded an initial view. A random five per cent of claims are re-examined by a second handler who does not know the first result. Finally, the monthly scorecard reports how often overrides turned out to be justified, so that disagreeing with the tool is treated as part of the work and not as a delay.",
+        "The home insurance launch was moved to September. Some managers regarded the postponement as excessive, since no customer was known to have been harmed. The audit team's reply was that the absence of known harm was a reason to be relieved, not a reason to stop looking. By June, the acceptance rate had settled at 90 per cent, while the median settlement time had risen by only half a day."
+      ],
+      "questions": [
+        { "id": "r2q1", "skill": "Main idea", "prompt": "What is the passage mainly about?",
+          "options": ["Why AI tools should not be used in insurance", "How a company cut the cost of motor claims", "How a company kept human judgement active while using an AI tool", "Why home insurance is harder to automate than motor insurance"], "answer": 2,
+          "evidence": "The claim now appears first, and the suggestion is revealed only after the handler has recorded an initial view.",
+          "explanation": "The passage moves from gains, to over-reliance, to changes that make handlers think first. It never rejects AI, discusses cost or compares the difficulty of the two products." },
+        { "id": "r2q2", "skill": "Tone", "prompt": "The auditors' attitude towards the claims handlers is best described as",
+          "options": ["fair-minded, looking at the process before the people.", "suspicious, assuming the handlers were cutting corners.", "indifferent, treating the matter as a formality.", "admiring, praising the handlers' speed."], "answer": 0,
+          "evidence": "The auditors did not accuse anyone of carelessness.",
+          "explanation": "They explained the pattern through screen design and speed targets, not personal fault." },
+        { "id": "r2q3", "skill": "Detail", "prompt": "What did the gap between 97 per cent and 88 per cent suggest?",
+          "options": ["The tool was wrong in 9 per cent of all claims.", "Experienced handlers worked more slowly.", "The audit sample was too small to be useful.", "Seeing the suggestion made some handlers less likely to question it."], "answer": 3,
+          "evidence": "The difference implied that some handlers were approving suggestions they would have questioned had they been working alone.",
+          "explanation": "The figures measure agreement, not accuracy, so option A misreads them. The passage does not compare working speeds or criticise the sample." },
+        { "id": "r2q4", "skill": "Inference", "prompt": "Which conclusion about the changes is best supported by the June figures?",
+          "options": ["They cancelled out the time saved by the tool.", "They kept most of the time saving while reducing automatic agreement.", "They made handlers reject most suggestions.", "They proved that the tool was unreliable."], "answer": 1,
+          "evidence": "By June, the acceptance rate had settled at 90 per cent, while the median settlement time had risen by only half a day.",
+          "explanation": "Settlement went from nine days to four, then up by half a day, so most of the saving remained. Acceptance fell from 97 to 90 per cent, which is still a large majority." },
+        { "id": "r2q5", "skill": "Contradiction", "prompt": "Which statement is contradicted by the passage?",
+          "options": ["Some managers thought the delay to home insurance was unnecessary.", "Handlers welcomed the summaries.", "Simple claims were paid by the tool without human approval.", "Some claims are now checked by a second handler."], "answer": 2,
+          "evidence": "The tool did not make the decision.",
+          "explanation": "A handler accepted or changed every suggestion and stayed accountable. The other three statements all appear in the passage." }
+      ] }
+  ]
+}

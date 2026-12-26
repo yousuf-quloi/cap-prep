@@ -1,0 +1,16 @@
+{
+  "levels": [
+    {"par": 2, "rows": [".#DD.", "#AAFF", "HC..o", ".C.BB", "#.EE."]},
+    {"par": 3, "rows": ["..#CC", ".B.H.", ".B.DD", ".B#..", "AAA.o"]},
+    {"par": 4, "rows": ["DH...", "D.BB#", ".AAA.", "CC..#", "#EEo."]},
+    {"par": 5, "rows": ["AAA..", "#.CCB", "oDEEB", ".D..#", "#D.H."]},
+    {"par": 6, "rows": ["IIFH.D", "..F..D", ".BBEE.", "A..CC.", "AGGG#.", ".o...."]},
+    {"par": 7, "rows": ["..##.", "B.EH.", "BAE..", ".A.CC", "o.DD."]},
+    {"par": 8, "rows": [".D....", "FDAAAH", "FBBCCC", ".EE#..", "..#.#.", "...oGG"]},
+    {"par": 9, "rows": ["B...JJ", "BAAC.F", "BEICoF", "HEI#DF", "..GGD.", "....D#"]},
+    {"par": 10, "rows": [".EEE..", "AAA..H", "o.#...", "FB.DD.", "FB#.CC", ".BGG#."]},
+    {"par": 11, "rows": ["#AAA.I", "E.BH.I", "EDBCCC", ".DJGG.", "oDJ.FF", "......"]},
+    {"par": 12, "rows": [".DDD..", "H.II#E", "GB...E", "GB#CCE", "#KKAFJ", ".o.AFJ"]},
+    {"par": 13, "rows": ["GIIJKK", "GB.J.o", "GBF...", "HAFLDD", ".A.LEC", ".A..EC"]}
+  ]
+}

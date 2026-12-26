@@ -1,0 +1,16 @@
+{
+  "steps": [
+    { "title": "Understand", "minutes": "5 min", "dimension": "AI literacy", "does": "Restate the input, the output, the limits and three edge cases in your own words.", "say": "“So I get unsorted numbers with duplicates, and I return a count. An empty list gives 0.”" },
+    { "title": "Prompt", "minutes": "5 min", "dimension": "Prompt quality", "does": "Give the role, context, problem, limits, technique, edge cases and output format.", "say": "“Use a hash set. Explain the approach first, then write longestStreak(int[] days).”" },
+    { "title": "Steer", "minutes": "10 min", "dimension": "Problem-solving", "does": "Check the plan before the code. Push from brute force towards the target complexity.", "say": "“This is O(n²) for 1..n. Start counting only when day - 1 is missing.”" },
+    { "title": "Review", "minutes": "10 min", "dimension": "Review and adapt", "does": "Read each line. Trace a small case by hand. Do not trust claims about complexity or edge cases.", "say": "“Line 7 sets best to 1, so an empty list returns 1.”" },
+    { "title": "Adapt and validate", "minutes": "15 min", "dimension": "Review and adapt", "does": "Ask for one exact change. Run the edge cases again after every edit.", "say": "“Change only line 7. Then show the result for [], [5, 5] and [-1, 0, 1].”" }
+  ],
+  "dimensions": [
+    { "title": "AI literacy", "asks": "Do you know what the assistant can and cannot be trusted with?", "weak": "Pastes the question and accepts the answer.", "strong": "Restates the problem, and checks each claim the AI makes." },
+    { "title": "Prompt quality", "asks": "Could another developer solve the task from your prompt alone?", "weak": "“Write code for the longest streak.”", "strong": "Names the signature, limits, technique, edge cases and format." },
+    { "title": "Problem-solving", "asks": "Who chooses the algorithm, you or the AI?", "weak": "Accepts nested loops for 100,000 values.", "strong": "Says why O(n²) is too slow and names the better structure." },
+    { "title": "Review and adapt", "asks": "Do you find the bug before the tests do?", "weak": "“It does not work, fix it.”", "strong": "Gives the failing input, the faulty line and the change needed." }
+  ],
+  "formula": [["Role", "You are a careful Java developer."], ["Context", "This runs inside a login-analytics service."], ["Problem and constraints", "Given up to 100,000 unsorted day numbers, return the longest run of consecutive days. Target O(n) time."], ["Data structure", "Use a HashSet, and count only from the start of a run."], ["Edge cases", "Empty array, duplicates, negative numbers."], ["Output format", "Explain the approach in 3 lines, then give one code block with longestStreak(int[] days)."]]
+}
