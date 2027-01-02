@@ -1,0 +1,17 @@
+name: mySecondWorkflow
+
+on: push
+
+
+jobs: 
+    hello-job: 
+        runs-on: ubuntu-latest 
+        steps: 
+            - name: "Hi Job"
+              run: echo "This is the Command run on shell for job1 and step 1"
+
+    bye-job: 
+        runs-on: ubuntu-latest 
+        steps: 
+            - name: "Bye Job"
+              run: echo "This is the Command run on shell for job2 and step 1"
